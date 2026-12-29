@@ -1,0 +1,14 @@
+.class public Lcom/samsung/android/media/mediacapture/SemMediaCapture$DynamicViewingConfiguration;
+.super Ljava/lang/Object;
+
+.method public constructor <init>()V
+    .locals 0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+
+.method public constructor <init>(Lcom/samsung/android/media/mediacapture/SemMediaCapture;IIF)V
+    .locals 0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
