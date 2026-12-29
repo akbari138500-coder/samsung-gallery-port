@@ -8,7 +8,12 @@ import android.database.MatrixCursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.net.Uri;
 import android.provider.MediaStore;
+import android.os.Bundle;
+import android.os.ParcelFileDescriptor;
 import android.util.Log;
+import java.io.FileNotFoundException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -85,7 +90,7 @@ public class SecMediaProvider extends ContentProvider {
     private synchronized SQLiteDatabase mirror() {
         long now = System.currentTimeMillis();
         if (db != null && now - dbBuiltAt < 15000) return db;
-        if (db != null) { try { db.close(); } catch (Exception ignored) {} }
+        // do not close old db: cursors handed to the app may still be open
         db = SQLiteDatabase.create(null);
         StringBuilder create = new StringBuilder("CREATE TABLE files (");
         for (String c : COLS) create.append(c).append(" TEXT,");
@@ -99,7 +104,24 @@ public class SecMediaProvider extends ContentProvider {
         create.append("__mediaType INTEGER, __storageType INTEGER,");
         create.append("__ishide INTEGER DEFAULT 0, __sefFileType INTEGER DEFAULT 0,");
         create.append("__isDrm INTEGER DEFAULT 0, __analyze_info TEXT,");
-        create.append("__media_cache TEXT, __albumType INTEGER DEFAULT 0)");
+        create.append("__media_cache TEXT, __albumType INTEGER DEFAULT 0,");
+        create.append("__cloudServerId TEXT, __cloudTP TEXT, __cloudOriginalSize INTEGER DEFAULT 0,");
+        create.append("__cloudId TEXT, __cloudCachedPath TEXT, __cloudBackupState INTEGER DEFAULT 0,");
+        create.append("__cloudRevision INTEGER DEFAULT 0, __cloudServerPath TEXT,");
+        create.append("__cloudOriginalBinaryHash TEXT, __cloudOriginalBinarySize INTEGER DEFAULT 0,");
+        create.append("__bestImage INTEGER DEFAULT 0, __burstGroupID INTEGER DEFAULT 0,");
+        create.append("__GroupMediaID INTEGER DEFAULT 0, __GroupMediaBest INTEGER DEFAULT 0,");
+        create.append("__albumID INTEGER DEFAULT 0, __albumName TEXT, __albumLevel INTEGER DEFAULT 0,");
+        create.append("__albumDeleted INTEGER DEFAULT 0, __albumShowInfo INTEGER DEFAULT 0,");
+        create.append("__parentAlbumId INTEGER DEFAULT 0, __ownerPackage TEXT, __relativePath TEXT,");
+        create.append("__dateAdded INTEGER DEFAULT 0, __deleteTime INTEGER DEFAULT 0,");
+        create.append("__isFavourite INTEGER DEFAULT 0, __isHdr10Video INTEGER DEFAULT 0,");
+        create.append("__motionPhotoViewMode INTEGER DEFAULT 0, __fileDuration INTEGER DEFAULT 0,");
+        create.append("__latitude REAL, __longitude REAL, __Address TEXT, __countryCode TEXT,");
+        create.append("__size INTEGER DEFAULT 0, __mimeType TEXT, __hash TEXT, __secMediaId INTEGER DEFAULT 0,");
+        create.append("__sefFileSubType INTEGER DEFAULT 0, __storageType INTEGER DEFAULT 0,");
+        create.append("__volumeValid INTEGER DEFAULT 1, __originPath TEXT, __originTitle TEXT,");
+        create.append("__filterData TEXT, __dynamicViewInfo TEXT, __analyze_info TEXT)");
         db.execSQL(create.toString());
         // auxiliary empty tables referenced by Gallery SQL
         String[] aux = {
@@ -122,7 +144,7 @@ public class SecMediaProvider extends ContentProvider {
         Uri uri = MediaStore.Files.getContentUri("external");
         Cursor c = null;
         try {
-            c = getContext().getContentResolver().query(uri, COLS,
+            c = getContext().getContentResolver().query(uri, null,
                     "media_type IN (1,3)", null, null);
         } catch (Exception e) {
             Log.e(TAG, "mirror query failed", e);
@@ -155,7 +177,8 @@ public class SecMediaProvider extends ContentProvider {
                 while (c.moveToNext()) {
                     Object[] args = new Object[names.size()];
                     for (int i = 0; i < COLS.length; i++) {
-                        args[i] = c.isNull(i) ? null : c.getString(i);
+                        int ci = c.getColumnIndex(COLS[i]);
+                        args[i] = (ci < 0 || c.isNull(ci)) ? null : c.getString(ci);
                     }
                     long id = idxId >= 0 ? c.getLong(idxId) : 0;
                     long taken = idxTaken >= 0 && !c.isNull(idxTaken) ? c.getLong(idxTaken) : 0;
@@ -208,7 +231,7 @@ public class SecMediaProvider extends ContentProvider {
             if (path.startsWith("/raw_sql")) {
                 String sql = selection;
                 if (sql == null || sql.trim().isEmpty()) return new MatrixCursor(new String[]{"_id"});
-                return mirror().rawQuery(sql, selectionArgs);
+                return rawSql(sql, selectionArgs);
             }
             Uri target = mapPath(path);
             if (target != null) {
@@ -225,6 +248,69 @@ public class SecMediaProvider extends ContentProvider {
         }
         return new MatrixCursor(projection != null && projection.length > 0
                 ? projection : new String[]{"_id"});
+    }
+
+
+    private static final Pattern NO_COL = Pattern.compile("no such column: ([A-Za-z0-9_$.]+)");
+    private static final Pattern NO_TABLE = Pattern.compile("no such table: ([A-Za-z0-9_$]+)");
+    private static final String[] TABLES = {"files","group_contents","cloud","highlight",
+        "story_map","hide_album","location","analyze_info","album","mxalbum","people",
+        "relationship","trash","log"};
+
+    /** Execute raw SQL, forcing cursor fill inside the provider so schema
+     *  errors surface here (not in the app) and self-heal missing
+     *  columns/tables by adding them and retrying. */
+    private synchronized Cursor rawSql(String sql, String[] args) {
+        for (int attempt = 0; attempt < 40; attempt++) {
+            Cursor c = null;
+            try {
+                c = mirror().rawQuery(sql, args);
+                c.getCount();          // force prepare/fill now
+                c.moveToFirst();
+                c.moveToPosition(-1);
+                return c;
+            } catch (Exception e) {
+                if (c != null) { try { c.close(); } catch (Exception ignored) {} }
+                String msg = String.valueOf(e.getMessage());
+                Matcher mc = NO_COL.matcher(msg);
+                Matcher mt = NO_TABLE.matcher(msg);
+                boolean healed = false;
+                if (mc.find()) {
+                    String col = mc.group(1);
+                    int dot = col.lastIndexOf('.');
+                    if (dot >= 0) col = col.substring(dot + 1);
+                    for (String t : TABLES) {
+                        try { mirror().execSQL("ALTER TABLE " + t + " ADD COLUMN " + col + " TEXT"); healed = true; }
+                        catch (Exception ignored) {}
+                    }
+                } else if (mt.find()) {
+                    String t = mt.group(1);
+                    try {
+                        mirror().execSQL("CREATE TABLE IF NOT EXISTS " + t +
+                            " (_id INTEGER, sec_media_id INTEGER, __id INTEGER, __absID INTEGER)");
+                        healed = true;
+                    } catch (Exception ignored) {}
+                }
+                if (!healed) {
+                    Log.e(TAG, "raw_sql failed: " + msg + " sql=" + sql);
+                    return new MatrixCursor(new String[]{"_id"});
+                }
+            }
+        }
+        return new MatrixCursor(new String[]{"_id"});
+    }
+
+    @Override
+    public Bundle call(String method, String arg, Bundle extras) {
+        // Samsung provider call() methods: answer empty instead of null/NPE.
+        return new Bundle();
+    }
+
+    @Override
+    public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
+        Uri target = mapPath(uri.getPath() == null ? "" : uri.getPath());
+        if (target == null) throw new FileNotFoundException(String.valueOf(uri));
+        return getContext().getContentResolver().openFileDescriptor(target, mode);
     }
 
     private Uri mapPath(String path) {

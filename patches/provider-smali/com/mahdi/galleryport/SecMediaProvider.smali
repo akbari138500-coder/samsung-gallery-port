@@ -6,7 +6,13 @@
 # static fields
 .field private static final COLS:[Ljava/lang/String;
 
+.field private static final NO_COL:Ljava/util/regex/Pattern;
+
+.field private static final NO_TABLE:Ljava/util/regex/Pattern;
+
 .field private static final SEC_COLS:[Ljava/lang/String;
+
+.field private static final TABLES:[Ljava/lang/String;
 
 .field private static final TAG:Ljava/lang/String; = "SecMediaProvider"
 
@@ -19,753 +25,887 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .registers 25
+    .locals 25
 
-    .line 31
+    .line 36
     const/16 v0, 0x2f
 
     new-array v1, v0, [Ljava/lang/String;
 
-    const/4 v2, 0x0
+    .line 37
+    const-string v2, "_id"
 
-    const-string v3, "_id"
+    const/4 v3, 0x0
 
-    aput-object v3, v1, v2
+    aput-object v2, v1, v3
 
-    const/4 v3, 0x1
+    const-string v2, "_data"
 
-    const-string v4, "_data"
+    const/4 v4, 0x1
 
-    aput-object v4, v1, v3
+    aput-object v2, v1, v4
 
-    const/4 v4, 0x2
+    const-string v2, "_size"
 
-    const-string v5, "_size"
+    const/4 v5, 0x2
 
-    aput-object v5, v1, v4
+    aput-object v2, v1, v5
 
-    const/4 v5, 0x3
+    const-string v2, "_display_name"
 
-    const-string v6, "_display_name"
+    const/4 v6, 0x3
 
-    aput-object v6, v1, v5
+    aput-object v2, v1, v6
 
-    const/4 v6, 0x4
+    const-string v2, "title"
 
-    const-string v7, "title"
+    const/4 v7, 0x4
 
-    aput-object v7, v1, v6
+    aput-object v2, v1, v7
 
-    const/4 v7, 0x5
+    const-string v2, "mime_type"
 
-    const-string v8, "mime_type"
+    const/4 v8, 0x5
 
-    aput-object v8, v1, v7
+    aput-object v2, v1, v8
 
-    const/4 v8, 0x6
+    .line 38
+    const-string v2, "date_added"
 
-    const-string v9, "date_added"
+    const/4 v9, 0x6
 
-    aput-object v9, v1, v8
+    aput-object v2, v1, v9
 
-    const/4 v9, 0x7
+    const-string v2, "date_modified"
 
-    const-string v10, "date_modified"
+    const/4 v10, 0x7
 
-    aput-object v10, v1, v9
+    aput-object v2, v1, v10
 
-    const/16 v10, 0x8
+    const-string v2, "date_taken"
 
-    const-string v11, "date_taken"
+    const/16 v11, 0x8
 
-    aput-object v11, v1, v10
+    aput-object v2, v1, v11
 
-    const/16 v11, 0x9
+    const-string v2, "media_type"
 
-    const-string v12, "media_type"
+    const/16 v12, 0x9
 
-    aput-object v12, v1, v11
+    aput-object v2, v1, v12
 
-    const/16 v12, 0xa
+    .line 39
+    const-string v2, "bucket_id"
 
-    const-string v13, "bucket_id"
+    const/16 v13, 0xa
 
-    aput-object v13, v1, v12
+    aput-object v2, v1, v13
 
-    const/16 v13, 0xb
+    const-string v2, "bucket_display_name"
 
-    const-string v14, "bucket_display_name"
+    const/16 v14, 0xb
 
-    aput-object v14, v1, v13
+    aput-object v2, v1, v14
 
-    const/16 v14, 0xc
+    const-string v2, "width"
 
-    const-string v15, "width"
+    const/16 v15, 0xc
 
-    aput-object v15, v1, v14
+    aput-object v2, v1, v15
 
-    const/16 v15, 0xd
+    const-string v2, "height"
 
-    const-string v16, "height"
+    const/16 v16, 0xd
 
-    aput-object v16, v1, v15
+    aput-object v2, v1, v16
 
-    const/16 v16, 0xe
+    const-string v2, "duration"
 
-    const-string v17, "duration"
+    const/16 v0, 0xe
 
-    aput-object v17, v1, v16
+    aput-object v2, v1, v0
 
-    const/16 v17, 0xf
+    .line 40
+    const-string v2, "orientation"
 
-    const-string v18, "orientation"
+    const/16 v18, 0xf
 
-    aput-object v18, v1, v17
+    aput-object v2, v1, v18
 
-    const/16 v18, 0x10
+    const-string v2, "is_pending"
 
-    const-string v19, "is_pending"
+    const/16 v19, 0x10
 
-    aput-object v19, v1, v18
+    aput-object v2, v1, v19
 
-    const/16 v19, 0x11
+    const-string v2, "is_trashed"
 
-    const-string v20, "is_trashed"
+    const/16 v20, 0x11
 
-    aput-object v20, v1, v19
+    aput-object v2, v1, v20
 
-    const/16 v20, 0x12
+    const-string v2, "relative_path"
 
-    const-string v21, "relative_path"
+    const/16 v21, 0x12
 
-    aput-object v21, v1, v20
+    aput-object v2, v1, v21
 
-    const/16 v21, 0x13
+    .line 41
+    const-string v2, "volume_name"
 
-    const-string v22, "volume_name"
+    const/16 v22, 0x13
 
-    aput-object v22, v1, v21
+    aput-object v2, v1, v22
 
-    const/16 v22, 0x14
+    const-string v2, "latitude"
 
-    const-string v23, "latitude"
+    const/16 v23, 0x14
 
-    aput-object v23, v1, v22
+    aput-object v2, v1, v23
 
-    const-string v23, "longitude"
+    const/16 v2, 0x15
 
-    const/16 v24, 0x15
+    const-string v24, "longitude"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "artist"
+    const/16 v2, 0x16
 
-    const/16 v24, 0x16
+    const-string v24, "artist"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "album"
+    const/16 v2, 0x17
 
-    const/16 v24, 0x17
+    const-string v24, "album"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "composer"
+    .line 42
+    const-string v2, "composer"
 
     const/16 v24, 0x18
 
-    aput-object v23, v1, v24
+    aput-object v2, v1, v24
 
-    const-string v23, "genre"
+    const/16 v2, 0x19
 
-    const/16 v24, 0x19
+    const-string v24, "genre"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "year"
+    const/16 v2, 0x1a
 
-    const/16 v24, 0x1a
+    const-string v24, "year"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "track"
+    const/16 v2, 0x1b
 
-    const/16 v24, 0x1b
+    const-string v24, "track"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "resolution"
+    const/16 v2, 0x1c
 
-    const/16 v24, 0x1c
+    const-string v24, "resolution"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "description"
+    const/16 v2, 0x1d
 
-    const/16 v24, 0x1d
+    const-string v24, "description"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "datetaken"
+    .line 43
+    const-string v2, "datetaken"
 
     const/16 v24, 0x1e
 
-    aput-object v23, v1, v24
+    aput-object v2, v1, v24
 
-    const-string v23, "mini_thumb_magic"
+    const/16 v2, 0x1f
 
-    const/16 v24, 0x1f
+    const-string v24, "mini_thumb_magic"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "parent"
+    const/16 v2, 0x20
 
-    const/16 v24, 0x20
+    const-string v24, "parent"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "storage_id"
+    const/16 v2, 0x21
 
-    const/16 v24, 0x21
+    const-string v24, "storage_id"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "primary_directory"
+    .line 44
+    const-string v2, "primary_directory"
 
     const/16 v24, 0x22
 
-    aput-object v23, v1, v24
+    aput-object v2, v1, v24
 
-    const-string v23, "secondary_directory"
+    const/16 v2, 0x23
 
-    const/16 v24, 0x23
+    const-string v24, "secondary_directory"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "owner_package_name"
+    const/16 v2, 0x24
 
-    const/16 v24, 0x24
+    const-string v24, "owner_package_name"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "is_favorite"
+    .line 45
+    const-string v2, "is_favorite"
 
     const/16 v24, 0x25
 
-    aput-object v23, v1, v24
+    aput-object v2, v1, v24
 
-    const-string v23, "is_drm"
+    const/16 v2, 0x26
 
-    const/16 v24, 0x26
+    const-string v24, "is_drm"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "generation_added"
+    const/16 v2, 0x27
 
-    const/16 v24, 0x27
+    const-string v24, "generation_added"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "generation_modified"
+    const/16 v2, 0x28
 
-    const/16 v24, 0x28
+    const-string v24, "generation_modified"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "xmp"
+    .line 46
+    const-string v2, "xmp"
 
     const/16 v24, 0x29
 
-    aput-object v23, v1, v24
+    aput-object v2, v1, v24
 
-    const-string v23, "document_id"
+    const/16 v2, 0x2a
 
-    const/16 v24, 0x2a
+    const-string v24, "document_id"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "instance_id"
+    const/16 v2, 0x2b
 
-    const/16 v24, 0x2b
+    const-string v24, "instance_id"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "original_document_id"
+    const/16 v2, 0x2c
 
-    const/16 v24, 0x2c
+    const-string v24, "original_document_id"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
-    const-string v23, "transcode_status"
+    .line 47
+    const-string v2, "transcode_status"
 
     const/16 v24, 0x2d
 
-    aput-object v23, v1, v24
+    aput-object v2, v1, v24
 
-    const-string v23, "special_format"
+    const/16 v2, 0x2e
 
-    const/16 v24, 0x2e
+    const-string v24, "special_format"
 
-    aput-object v23, v1, v24
+    aput-object v24, v1, v2
 
+    .line 36
     sput-object v1, Lcom/mahdi/galleryport/SecMediaProvider;->COLS:[Ljava/lang/String;
 
-    .line 45
+    .line 50
     const/16 v1, 0x4f
 
     new-array v1, v1, [Ljava/lang/String;
 
-    const-string v23, "group_type INTEGER DEFAULT 0"
+    .line 51
+    const-string v2, "group_type INTEGER DEFAULT 0"
 
-    aput-object v23, v1, v2
+    aput-object v2, v1, v3
 
     const-string v2, "group_id INTEGER DEFAULT 0"
 
-    aput-object v2, v1, v3
-
-    const-string v2, "burst_group_id INTEGER DEFAULT 0"
-
     aput-object v2, v1, v4
 
-    const-string v2, "best_image INTEGER DEFAULT 0"
+    .line 52
+    const-string v2, "burst_group_id INTEGER DEFAULT 0"
 
     aput-object v2, v1, v5
 
-    const-string v2, "is_hide INTEGER DEFAULT 0"
+    const-string v2, "best_image INTEGER DEFAULT 0"
 
     aput-object v2, v1, v6
 
-    const-string v2, "is_cloud INTEGER DEFAULT 0"
+    .line 53
+    const-string v2, "is_hide INTEGER DEFAULT 0"
 
     aput-object v2, v1, v7
 
-    const-string v2, "cloud_original_size INTEGER DEFAULT 0"
+    const-string v2, "is_cloud INTEGER DEFAULT 0"
 
     aput-object v2, v1, v8
 
-    const-string v2, "cloud_thumb_path TEXT"
+    .line 54
+    const-string v2, "cloud_original_size INTEGER DEFAULT 0"
 
     aput-object v2, v1, v9
 
-    const-string v2, "sec_media_id INTEGER DEFAULT 0"
+    const-string v2, "cloud_thumb_path TEXT"
 
     aput-object v2, v1, v10
 
-    const-string v2, "sef_file_type INTEGER DEFAULT 0"
+    .line 55
+    const-string v2, "sec_media_id INTEGER DEFAULT 0"
 
     aput-object v2, v1, v11
 
-    const-string v2, "revitalized_type INTEGER DEFAULT 0"
+    const-string v2, "sef_file_type INTEGER DEFAULT 0"
 
     aput-object v2, v1, v12
 
-    const-string v2, "revitalized_path TEXT"
+    .line 56
+    const-string v2, "revitalized_type INTEGER DEFAULT 0"
 
     aput-object v2, v1, v13
 
-    const-string v2, "recent_primary INTEGER DEFAULT 0"
+    const-string v2, "revitalized_path TEXT"
 
     aput-object v2, v1, v14
 
-    const-string v2, "ai_cache TEXT"
+    .line 57
+    const-string v2, "recent_primary INTEGER DEFAULT 0"
 
     aput-object v2, v1, v15
 
-    const-string v2, "datetime INTEGER DEFAULT 0"
+    const-string v2, "ai_cache TEXT"
 
     aput-object v2, v1, v16
 
-    const-string v2, "date_touched INTEGER DEFAULT 0"
-
-    aput-object v2, v1, v17
-
-    const-string v2, "thumb_path TEXT"
-
-    aput-object v2, v1, v18
-
-    const-string v2, "cover_path TEXT"
-
-    aput-object v2, v1, v19
-
-    const-string v2, "location TEXT"
-
-    aput-object v2, v1, v20
-
-    const-string v2, "people_id INTEGER DEFAULT 0"
-
-    aput-object v2, v1, v21
-
-    const-string v2, "face_id INTEGER DEFAULT 0"
-
-    aput-object v2, v1, v22
-
-    const-string v2, "story_id INTEGER DEFAULT 0"
-
-    const/16 v3, 0x15
-
-    aput-object v2, v1, v3
-
-    const-string v2, "highlight_id INTEGER DEFAULT 0"
-
-    const/16 v3, 0x16
-
-    aput-object v2, v1, v3
-
-    const-string v2, "is_screenshot INTEGER DEFAULT 0"
-
-    const/16 v3, 0x17
-
-    aput-object v2, v1, v3
-
-    const-string v2, "is_recording INTEGER DEFAULT 0"
-
-    const/16 v3, 0x18
-
-    aput-object v2, v1, v3
-
-    const-string v2, "motion_photo INTEGER DEFAULT 0"
-
-    const/16 v3, 0x19
-
-    aput-object v2, v1, v3
-
-    const-string v2, "hdr INTEGER DEFAULT 0"
-
-    const/16 v3, 0x1a
-
-    aput-object v2, v1, v3
-
-    const-string v2, "live_photo INTEGER DEFAULT 0"
-
-    const/16 v3, 0x1b
-
-    aput-object v2, v1, v3
-
-    const-string v2, "super_slow_motion INTEGER DEFAULT 0"
-
-    const/16 v3, 0x1c
-
-    aput-object v2, v1, v3
-
-    const-string v2, "slow_motion INTEGER DEFAULT 0"
-
-    const/16 v3, 0x1d
-
-    aput-object v2, v1, v3
-
-    const-string v2, "video_codec TEXT"
-
-    const/16 v3, 0x1e
-
-    aput-object v2, v1, v3
-
-    const-string v2, "audio_codec TEXT"
-
-    const/16 v3, 0x1f
-
-    aput-object v2, v1, v3
-
-    const-string v2, "bitrate INTEGER DEFAULT 0"
-
-    const/16 v3, 0x20
-
-    aput-object v2, v1, v3
-
-    const-string v2, "frame_rate INTEGER DEFAULT 0"
-
-    const/16 v3, 0x21
-
-    aput-object v2, v1, v3
-
-    const-string v2, "capture_fps INTEGER DEFAULT 0"
-
-    const/16 v3, 0x22
-
-    aput-object v2, v1, v3
-
-    const-string v2, "camera_id INTEGER DEFAULT 0"
-
-    const/16 v3, 0x23
-
-    aput-object v2, v1, v3
-
-    const-string v2, "iso INTEGER DEFAULT 0"
-
-    const/16 v3, 0x24
-
-    aput-object v2, v1, v3
-
-    const-string v2, "exposure_time TEXT"
-
-    const/16 v3, 0x25
-
-    aput-object v2, v1, v3
-
-    const-string v2, "f_number TEXT"
-
-    const/16 v3, 0x26
-
-    aput-object v2, v1, v3
-
-    const-string v2, "focal_length TEXT"
-
-    const/16 v3, 0x27
-
-    aput-object v2, v1, v3
-
-    const-string v2, "white_balance INTEGER DEFAULT 0"
-
-    const/16 v3, 0x28
-
-    aput-object v2, v1, v3
-
-    const-string v2, "flash INTEGER DEFAULT 0"
-
-    const/16 v3, 0x29
-
-    aput-object v2, v1, v3
-
-    const-string v2, "make TEXT"
-
-    const/16 v3, 0x2a
-
-    aput-object v2, v1, v3
-
-    const-string v2, "model TEXT"
-
-    const/16 v3, 0x2b
-
-    aput-object v2, v1, v3
-
-    const-string v2, "software TEXT"
-
-    const/16 v3, 0x2c
-
-    aput-object v2, v1, v3
-
-    const-string v2, "rating INTEGER DEFAULT 0"
-
-    const/16 v3, 0x2d
-
-    aput-object v2, v1, v3
-
-    const-string v2, "favorite INTEGER DEFAULT 0"
-
-    const/16 v3, 0x2e
-
-    aput-object v2, v1, v3
-
-    const-string v2, "trash_time INTEGER DEFAULT 0"
+    .line 58
+    const-string v2, "datetime INTEGER DEFAULT 0"
 
     aput-object v2, v1, v0
 
-    const-string v0, "deleted_time INTEGER DEFAULT 0"
+    const-string v2, "date_touched INTEGER DEFAULT 0"
 
-    const/16 v2, 0x30
+    aput-object v2, v1, v18
 
-    aput-object v0, v1, v2
+    .line 59
+    const-string v2, "thumb_path TEXT"
 
-    const-string v0, "sync_status INTEGER DEFAULT 0"
+    aput-object v2, v1, v19
+
+    const-string v2, "cover_path TEXT"
+
+    aput-object v2, v1, v20
+
+    const-string v2, "location TEXT"
+
+    aput-object v2, v1, v21
+
+    .line 60
+    const-string v2, "people_id INTEGER DEFAULT 0"
+
+    aput-object v2, v1, v22
+
+    const-string v2, "face_id INTEGER DEFAULT 0"
+
+    aput-object v2, v1, v23
+
+    .line 61
+    const-string v2, "story_id INTEGER DEFAULT 0"
+
+    const/16 v18, 0x15
+
+    aput-object v2, v1, v18
+
+    const/16 v2, 0x16
+
+    const-string v18, "highlight_id INTEGER DEFAULT 0"
+
+    aput-object v18, v1, v2
+
+    .line 62
+    const-string v2, "is_screenshot INTEGER DEFAULT 0"
+
+    const/16 v18, 0x17
+
+    aput-object v2, v1, v18
+
+    const/16 v2, 0x18
+
+    const-string v18, "is_recording INTEGER DEFAULT 0"
+
+    aput-object v18, v1, v2
+
+    .line 63
+    const-string v2, "motion_photo INTEGER DEFAULT 0"
+
+    const/16 v18, 0x19
+
+    aput-object v2, v1, v18
+
+    const/16 v2, 0x1a
+
+    const-string v18, "hdr INTEGER DEFAULT 0"
+
+    aput-object v18, v1, v2
+
+    .line 64
+    const-string v2, "live_photo INTEGER DEFAULT 0"
+
+    const/16 v18, 0x1b
+
+    aput-object v2, v1, v18
+
+    const/16 v2, 0x1c
+
+    const-string v18, "super_slow_motion INTEGER DEFAULT 0"
+
+    aput-object v18, v1, v2
+
+    .line 65
+    const-string v2, "slow_motion INTEGER DEFAULT 0"
+
+    const/16 v18, 0x1d
+
+    aput-object v2, v1, v18
+
+    const/16 v2, 0x1e
+
+    const-string v18, "video_codec TEXT"
+
+    aput-object v18, v1, v2
+
+    .line 66
+    const-string v2, "audio_codec TEXT"
+
+    const/16 v18, 0x1f
+
+    aput-object v2, v1, v18
+
+    const/16 v2, 0x20
+
+    const-string v18, "bitrate INTEGER DEFAULT 0"
+
+    aput-object v18, v1, v2
+
+    .line 67
+    const-string v2, "frame_rate INTEGER DEFAULT 0"
+
+    const/16 v18, 0x21
+
+    aput-object v2, v1, v18
+
+    const/16 v2, 0x22
+
+    const-string v18, "capture_fps INTEGER DEFAULT 0"
+
+    aput-object v18, v1, v2
+
+    .line 68
+    const-string v2, "camera_id INTEGER DEFAULT 0"
+
+    const/16 v18, 0x23
+
+    aput-object v2, v1, v18
+
+    const/16 v2, 0x24
+
+    const-string v18, "iso INTEGER DEFAULT 0"
+
+    aput-object v18, v1, v2
+
+    .line 69
+    const-string v2, "exposure_time TEXT"
+
+    const/16 v18, 0x25
+
+    aput-object v2, v1, v18
+
+    const/16 v2, 0x26
+
+    const-string v18, "f_number TEXT"
+
+    aput-object v18, v1, v2
+
+    const/16 v2, 0x27
+
+    const-string v18, "focal_length TEXT"
+
+    aput-object v18, v1, v2
+
+    .line 70
+    const-string v2, "white_balance INTEGER DEFAULT 0"
+
+    const/16 v18, 0x28
+
+    aput-object v2, v1, v18
+
+    const/16 v2, 0x29
+
+    const-string v18, "flash INTEGER DEFAULT 0"
+
+    aput-object v18, v1, v2
+
+    .line 71
+    const-string v2, "make TEXT"
+
+    const/16 v18, 0x2a
+
+    aput-object v2, v1, v18
+
+    const/16 v2, 0x2b
+
+    const-string v18, "model TEXT"
+
+    aput-object v18, v1, v2
+
+    const/16 v2, 0x2c
+
+    const-string v18, "software TEXT"
+
+    aput-object v18, v1, v2
+
+    const/16 v2, 0x2d
+
+    const-string v18, "rating INTEGER DEFAULT 0"
+
+    aput-object v18, v1, v2
+
+    .line 72
+    const-string v2, "favorite INTEGER DEFAULT 0"
+
+    const/16 v18, 0x2e
+
+    aput-object v2, v1, v18
+
+    const-string v2, "trash_time INTEGER DEFAULT 0"
+
+    const/16 v17, 0x2f
+
+    aput-object v2, v1, v17
+
+    .line 73
+    const-string v2, "deleted_time INTEGER DEFAULT 0"
+
+    const/16 v17, 0x30
+
+    aput-object v2, v1, v17
 
     const/16 v2, 0x31
 
-    aput-object v0, v1, v2
+    const-string v17, "sync_status INTEGER DEFAULT 0"
 
-    const-string v0, "cloud_id TEXT"
+    aput-object v17, v1, v2
 
-    const/16 v2, 0x32
+    .line 74
+    const-string v2, "cloud_id TEXT"
 
-    aput-object v0, v1, v2
+    const/16 v17, 0x32
 
-    const-string v0, "server_id TEXT"
+    aput-object v2, v1, v17
 
     const/16 v2, 0x33
 
-    aput-object v0, v1, v2
+    const-string v17, "server_id TEXT"
 
-    const-string v0, "hash TEXT"
+    aput-object v17, v1, v2
 
     const/16 v2, 0x34
 
-    aput-object v0, v1, v2
+    const-string v17, "hash TEXT"
 
-    const-string v0, "checksum TEXT"
+    aput-object v17, v1, v2
 
     const/16 v2, 0x35
 
-    aput-object v0, v1, v2
+    const-string v17, "checksum TEXT"
 
-    const-string v0, "uuid TEXT"
+    aput-object v17, v1, v2
 
-    const/16 v2, 0x36
+    .line 75
+    const-string v2, "uuid TEXT"
 
-    aput-object v0, v1, v2
+    const/16 v17, 0x36
 
-    const-string v0, "local_id INTEGER DEFAULT 0"
+    aput-object v2, v1, v17
 
     const/16 v2, 0x37
 
-    aput-object v0, v1, v2
+    const-string v17, "local_id INTEGER DEFAULT 0"
 
-    const-string v0, "remote_id TEXT"
+    aput-object v17, v1, v2
 
     const/16 v2, 0x38
 
-    aput-object v0, v1, v2
+    const-string v17, "remote_id TEXT"
 
-    const-string v0, "width_org INTEGER DEFAULT 0"
+    aput-object v17, v1, v2
 
-    const/16 v2, 0x39
+    .line 76
+    const-string v2, "width_org INTEGER DEFAULT 0"
 
-    aput-object v0, v1, v2
+    const/16 v17, 0x39
 
-    const-string v0, "height_org INTEGER DEFAULT 0"
+    aput-object v2, v1, v17
 
     const/16 v2, 0x3a
 
-    aput-object v0, v1, v2
+    const-string v17, "height_org INTEGER DEFAULT 0"
 
-    const-string v0, "orientation_org INTEGER DEFAULT 0"
+    aput-object v17, v1, v2
 
-    const/16 v2, 0x3b
+    .line 77
+    const-string v2, "orientation_org INTEGER DEFAULT 0"
 
-    aput-object v0, v1, v2
+    const/16 v17, 0x3b
 
-    const-string v0, "size_org INTEGER DEFAULT 0"
+    aput-object v2, v1, v17
 
     const/16 v2, 0x3c
 
-    aput-object v0, v1, v2
+    const-string v17, "size_org INTEGER DEFAULT 0"
 
-    const-string v0, "date_created INTEGER DEFAULT 0"
+    aput-object v17, v1, v2
 
-    const/16 v2, 0x3d
+    .line 78
+    const-string v2, "date_created INTEGER DEFAULT 0"
 
-    aput-object v0, v1, v2
+    const/16 v17, 0x3d
 
-    const-string v0, "date_downloaded INTEGER DEFAULT 0"
+    aput-object v2, v1, v17
 
     const/16 v2, 0x3e
 
-    aput-object v0, v1, v2
+    const-string v17, "date_downloaded INTEGER DEFAULT 0"
 
-    const-string v0, "download_path TEXT"
+    aput-object v17, v1, v2
 
-    const/16 v2, 0x3f
+    .line 79
+    const-string v2, "download_path TEXT"
 
-    aput-object v0, v1, v2
+    const/16 v17, 0x3f
 
-    const-string v0, "source_path TEXT"
+    aput-object v2, v1, v17
 
     const/16 v2, 0x40
 
-    aput-object v0, v1, v2
+    const-string v17, "source_path TEXT"
 
-    const-string v0, "source_package TEXT"
+    aput-object v17, v1, v2
 
     const/16 v2, 0x41
 
-    aput-object v0, v1, v2
+    const-string v17, "source_package TEXT"
 
-    const-string v0, "edit_data TEXT"
+    aput-object v17, v1, v2
 
-    const/16 v2, 0x42
+    .line 80
+    const-string v2, "edit_data TEXT"
 
-    aput-object v0, v1, v2
+    const/16 v17, 0x42
 
-    const-string v0, "filter_data TEXT"
+    aput-object v2, v1, v17
 
     const/16 v2, 0x43
 
-    aput-object v0, v1, v2
+    const-string v17, "filter_data TEXT"
 
-    const-string v0, "crop_data TEXT"
+    aput-object v17, v1, v2
 
     const/16 v2, 0x44
 
-    aput-object v0, v1, v2
+    const-string v17, "crop_data TEXT"
 
-    const-string v0, "object_id INTEGER DEFAULT 0"
+    aput-object v17, v1, v2
 
-    const/16 v2, 0x45
+    .line 81
+    const-string v2, "object_id INTEGER DEFAULT 0"
 
-    aput-object v0, v1, v2
+    const/16 v17, 0x45
 
-    const-string v0, "category_id INTEGER DEFAULT 0"
+    aput-object v2, v1, v17
 
     const/16 v2, 0x46
 
-    aput-object v0, v1, v2
+    const-string v17, "category_id INTEGER DEFAULT 0"
 
-    const-string v0, "scene_id INTEGER DEFAULT 0"
+    aput-object v17, v1, v2
 
-    const/16 v2, 0x47
+    .line 82
+    const-string v2, "scene_id INTEGER DEFAULT 0"
 
-    aput-object v0, v1, v2
+    const/16 v17, 0x47
 
-    const-string v0, "quality_score REAL DEFAULT 0"
+    aput-object v2, v1, v17
 
     const/16 v2, 0x48
 
-    aput-object v0, v1, v2
+    const-string v17, "quality_score REAL DEFAULT 0"
 
-    const-string v0, "blur_score REAL DEFAULT 0"
+    aput-object v17, v1, v2
 
-    const/16 v2, 0x49
+    .line 83
+    const-string v2, "blur_score REAL DEFAULT 0"
 
-    aput-object v0, v1, v2
+    const/16 v17, 0x49
 
-    const-string v0, "face_count INTEGER DEFAULT 0"
+    aput-object v2, v1, v17
 
     const/16 v2, 0x4a
 
-    aput-object v0, v1, v2
+    const-string v17, "face_count INTEGER DEFAULT 0"
 
-    const-string v0, "pet_count INTEGER DEFAULT 0"
+    aput-object v17, v1, v2
 
-    const/16 v2, 0x4b
+    .line 84
+    const-string v2, "pet_count INTEGER DEFAULT 0"
 
-    aput-object v0, v1, v2
+    const/16 v17, 0x4b
 
-    const-string v0, "food_score REAL DEFAULT 0"
+    aput-object v2, v1, v17
 
     const/16 v2, 0x4c
 
-    aput-object v0, v1, v2
+    const-string v17, "food_score REAL DEFAULT 0"
 
-    const-string v0, "document_score REAL DEFAULT 0"
+    aput-object v17, v1, v2
 
-    const/16 v2, 0x4d
+    .line 85
+    const-string v2, "document_score REAL DEFAULT 0"
 
-    aput-object v0, v1, v2
+    const/16 v17, 0x4d
 
-    const-string v0, "screenshot_score REAL DEFAULT 0"
+    aput-object v2, v1, v17
 
     const/16 v2, 0x4e
 
-    aput-object v0, v1, v2
+    const-string v17, "screenshot_score REAL DEFAULT 0"
 
+    aput-object v17, v1, v2
+
+    .line 50
     sput-object v1, Lcom/mahdi/galleryport/SecMediaProvider;->SEC_COLS:[Ljava/lang/String;
 
+    .line 254
+    const-string v1, "no such column: ([A-Za-z0-9_$.]+)"
+
+    invoke-static {v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v1
+
+    sput-object v1, Lcom/mahdi/galleryport/SecMediaProvider;->NO_COL:Ljava/util/regex/Pattern;
+
+    .line 255
+    const-string v1, "no such table: ([A-Za-z0-9_$]+)"
+
+    invoke-static {v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v1
+
+    sput-object v1, Lcom/mahdi/galleryport/SecMediaProvider;->NO_TABLE:Ljava/util/regex/Pattern;
+
+    .line 256
+    new-array v0, v0, [Ljava/lang/String;
+
+    const-string v1, "files"
+
+    aput-object v1, v0, v3
+
+    const-string v1, "group_contents"
+
+    aput-object v1, v0, v4
+
+    const-string v1, "cloud"
+
+    aput-object v1, v0, v5
+
+    const-string v1, "highlight"
+
+    aput-object v1, v0, v6
+
+    .line 257
+    const-string v1, "story_map"
+
+    aput-object v1, v0, v7
+
+    const-string v1, "hide_album"
+
+    aput-object v1, v0, v8
+
+    const-string v1, "location"
+
+    aput-object v1, v0, v9
+
+    const-string v1, "analyze_info"
+
+    aput-object v1, v0, v10
+
+    const-string v1, "album"
+
+    aput-object v1, v0, v11
+
+    const-string v1, "mxalbum"
+
+    aput-object v1, v0, v12
+
+    const-string v1, "people"
+
+    aput-object v1, v0, v13
+
+    .line 258
+    const-string v1, "relationship"
+
+    aput-object v1, v0, v14
+
+    const-string v1, "trash"
+
+    aput-object v1, v0, v15
+
+    const-string v1, "log"
+
+    aput-object v1, v0, v16
+
+    .line 256
+    sput-object v0, Lcom/mahdi/galleryport/SecMediaProvider;->TABLES:[Ljava/lang/String;
+
+    .line 258
     return-void
 .end method
 
 .method public constructor <init>()V
-    .registers 3
+    .locals 2
 
-    .line 25
+    .line 30
     invoke-direct {p0}, Landroid/content/ContentProvider;-><init>()V
 
-    .line 28
+    .line 33
     const-wide/16 v0, 0x0
 
     iput-wide v0, p0, Lcom/mahdi/galleryport/SecMediaProvider;->dbBuiltAt:J
 
+    .line 30
     return-void
 .end method
 
 .method private static join(Ljava/util/List;)Ljava/lang/String;
-    .registers 4
+    .locals 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -776,23 +916,41 @@
         }
     .end annotation
 
-    .line 197
+    .line 220
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 198
+    .line 221
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
 
-    :goto_9
+    :goto_0
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1f
+    if-nez v1, :cond_0
 
+    .line 222
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
+
+    move-result p0
+
+    add-int/lit8 p0, p0, -0x1
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->setLength(I)V
+
+    .line 223
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 221
+    :cond_0
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v1
@@ -807,39 +965,22 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    goto :goto_9
-
-    .line 199
-    :cond_1f
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
-
-    move-result p0
-
-    add-int/lit8 p0, p0, -0x1
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->setLength(I)V
-
-    .line 200
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
+    goto :goto_0
 .end method
 
 .method private mapPath(Ljava/lang/String;)Landroid/net/Uri;
-    .registers 5
+    .locals 3
 
-    .line 231
+    .line 317
     const-string v0, "/images/media"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_28
+    if-eqz v1, :cond_0
 
-    .line 232
+    .line 318
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -848,16 +989,12 @@
 
     move-result-object p1
 
-    .line 233
+    .line 319
     new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v1, "content://media/external/images/media"
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -873,17 +1010,17 @@
 
     return-object p1
 
-    .line 235
-    :cond_28
+    .line 321
+    :cond_0
     const-string v0, "/video/media"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_50
+    if-eqz v1, :cond_1
 
-    .line 236
+    .line 322
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -892,16 +1029,12 @@
 
     move-result-object p1
 
-    .line 237
+    .line 323
     new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v1, "content://media/external/video/media"
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -917,8 +1050,8 @@
 
     return-object p1
 
-    .line 239
-    :cond_50
+    .line 325
+    :cond_1
     const-string v0, "/files"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -927,9 +1060,9 @@
 
     const-string v2, "content://media/external/file"
 
-    if-eqz v1, :cond_78
+    if-eqz v1, :cond_2
 
-    .line 240
+    .line 326
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -938,14 +1071,10 @@
 
     move-result-object p1
 
-    .line 241
+    .line 327
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -961,17 +1090,17 @@
 
     return-object p1
 
-    .line 243
-    :cond_78
+    .line 329
+    :cond_2
     const-string v0, "/media"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_9e
+    if-eqz v1, :cond_3
 
-    .line 244
+    .line 330
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -980,14 +1109,10 @@
 
     move-result-object p1
 
-    .line 245
+    .line 331
     new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1003,30 +1128,30 @@
 
     return-object p1
 
-    .line 247
-    :cond_9e
+    .line 333
+    :cond_3
     const/4 p1, 0x0
 
     return-object p1
 .end method
 
 .method private declared-synchronized mirror()Landroid/database/sqlite/SQLiteDatabase;
-    .registers 29
+    .locals 28
 
     move-object/from16 v1, p0
 
     monitor-enter p0
 
-    .line 86
-    :try_start_3
+    .line 91
+    :try_start_0
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
 
-    .line 87
+    .line 92
     iget-object v0, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
 
-    if-eqz v0, :cond_19
+    if-eqz v0, :cond_0
 
     iget-wide v4, v1, Lcom/mahdi/galleryport/SecMediaProvider;->dbBuiltAt:J
 
@@ -1036,58 +1161,35 @@
 
     cmp-long v0, v4, v6
 
-    if-gez v0, :cond_19
+    if-gez v0, :cond_0
 
     iget-object v0, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
-    :try_end_17
-    .catchall {:try_start_3 .. :try_end_17} :catchall_321
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
     monitor-exit p0
 
     return-object v0
 
-    .line 88
-    :cond_19
-    :try_start_19
-    iget-object v0, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
-    :try_end_1b
-    .catchall {:try_start_19 .. :try_end_1b} :catchall_321
-
-    if-eqz v0, :cond_24
-
-    :try_start_1d
-    iget-object v0, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
-
-    invoke-virtual {v0}, Landroid/database/sqlite/SQLiteDatabase;->close()V
-    :try_end_22
-    .catch Ljava/lang/Exception; {:try_start_1d .. :try_end_22} :catch_23
-    .catchall {:try_start_1d .. :try_end_22} :catchall_321
-
-    goto :goto_24
-
-    :catch_23
-    move-exception v0
-
-    .line 89
-    :cond_24
-    :goto_24
+    .line 94
+    :cond_0
     const/4 v4, 0x0
 
-    :try_start_25
+    :try_start_1
     invoke-static {v4}, Landroid/database/sqlite/SQLiteDatabase;->create(Landroid/database/sqlite/SQLiteDatabase$CursorFactory;)Landroid/database/sqlite/SQLiteDatabase;
 
     move-result-object v0
 
     iput-object v0, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
 
-    .line 90
+    .line 95
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v5, "CREATE TABLE files ("
 
     invoke-direct {v0, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    .line 91
+    .line 96
     sget-object v5, Lcom/mahdi/galleryport/SecMediaProvider;->COLS:[Ljava/lang/String;
 
     array-length v6, v5
@@ -1096,95 +1198,150 @@
 
     const/4 v8, 0x0
 
-    :goto_37
-    if-ge v8, v6, :cond_47
+    :goto_0
+    if-lt v8, v6, :cond_16
 
-    aget-object v9, v5, v8
-
-    invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v9
-
-    const-string v10, " TEXT,"
-
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    add-int/lit8 v8, v8, 0x1
-
-    goto :goto_37
-
-    .line 92
-    :cond_47
+    .line 97
     sget-object v5, Lcom/mahdi/galleryport/SecMediaProvider;->SEC_COLS:[Ljava/lang/String;
 
     array-length v6, v5
 
     const/4 v8, 0x0
 
-    :goto_4b
-    if-ge v8, v6, :cond_5b
+    :goto_1
+    if-lt v8, v6, :cond_15
 
-    aget-object v9, v5, v8
-
-    invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v9
-
-    const-string v10, ","
-
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    add-int/lit8 v8, v8, 0x1
-
-    goto :goto_4b
-
-    .line 94
-    :cond_5b
+    .line 99
     const-string v5, "__id INTEGER, __absID INTEGER, __year INTEGER,"
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 95
+    .line 100
     const-string v5, "__dateTaken INTEGER, __dateModified INTEGER,"
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 96
+    .line 101
     const-string v5, "__Title TEXT, __absPath TEXT, __volumeName TEXT,"
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 97
+    .line 102
     const-string v5, "__bucketID INTEGER, __Type INTEGER, __deleteType INTEGER,"
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 98
+    .line 103
     const-string v5, "__width INTEGER, __height INTEGER, __orientation INTEGER,"
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 99
+    .line 104
     const-string v5, "__mediaType INTEGER, __storageType INTEGER,"
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 100
+    .line 105
     const-string v5, "__ishide INTEGER DEFAULT 0, __sefFileType INTEGER DEFAULT 0,"
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 101
+    .line 106
     const-string v5, "__isDrm INTEGER DEFAULT 0, __analyze_info TEXT,"
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 102
-    const-string v5, "__media_cache TEXT, __albumType INTEGER DEFAULT 0)"
+    .line 107
+    const-string v5, "__media_cache TEXT, __albumType INTEGER DEFAULT 0,"
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 103
+    .line 108
+    const-string v5, "__cloudServerId TEXT, __cloudTP TEXT, __cloudOriginalSize INTEGER DEFAULT 0,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 109
+    const-string v5, "__cloudId TEXT, __cloudCachedPath TEXT, __cloudBackupState INTEGER DEFAULT 0,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 110
+    const-string v5, "__cloudRevision INTEGER DEFAULT 0, __cloudServerPath TEXT,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 111
+    const-string v5, "__cloudOriginalBinaryHash TEXT, __cloudOriginalBinarySize INTEGER DEFAULT 0,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 112
+    const-string v5, "__bestImage INTEGER DEFAULT 0, __burstGroupID INTEGER DEFAULT 0,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 113
+    const-string v5, "__GroupMediaID INTEGER DEFAULT 0, __GroupMediaBest INTEGER DEFAULT 0,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 114
+    const-string v5, "__albumID INTEGER DEFAULT 0, __albumName TEXT, __albumLevel INTEGER DEFAULT 0,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 115
+    const-string v5, "__albumDeleted INTEGER DEFAULT 0, __albumShowInfo INTEGER DEFAULT 0,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 116
+    const-string v5, "__parentAlbumId INTEGER DEFAULT 0, __ownerPackage TEXT, __relativePath TEXT,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 117
+    const-string v5, "__dateAdded INTEGER DEFAULT 0, __deleteTime INTEGER DEFAULT 0,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 118
+    const-string v5, "__isFavourite INTEGER DEFAULT 0, __isHdr10Video INTEGER DEFAULT 0,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 119
+    const-string v5, "__motionPhotoViewMode INTEGER DEFAULT 0, __fileDuration INTEGER DEFAULT 0,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 120
+    const-string v5, "__latitude REAL, __longitude REAL, __Address TEXT, __countryCode TEXT,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 121
+    const-string v5, "__size INTEGER DEFAULT 0, __mimeType TEXT, __hash TEXT, __secMediaId INTEGER DEFAULT 0,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 122
+    const-string v5, "__sefFileSubType INTEGER DEFAULT 0, __storageType INTEGER DEFAULT 0,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 123
+    const-string v5, "__volumeValid INTEGER DEFAULT 1, __originPath TEXT, __originTitle TEXT,"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 124
+    const-string v5, "__filterData TEXT, __dynamicViewInfo TEXT, __analyze_info TEXT)"
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 125
     iget-object v5, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -1193,131 +1350,123 @@
 
     invoke-virtual {v5, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
 
-    .line 105
+    .line 127
     const/16 v5, 0xd
 
     new-array v6, v5, [Ljava/lang/String;
 
+    .line 128
     const-string v0, "CREATE TABLE group_contents (sec_media_id INTEGER, group_type INTEGER, group_id INTEGER, best_image INTEGER, bucket_id INTEGER)"
 
     aput-object v0, v6, v7
 
+    .line 129
     const-string v0, "CREATE TABLE cloud (sec_media_id INTEGER, _id INTEGER, cloud_id TEXT)"
 
     const/4 v8, 0x1
 
     aput-object v0, v6, v8
 
+    .line 130
     const-string v0, "CREATE TABLE highlight (sec_media_id INTEGER, _id INTEGER)"
 
     const/4 v9, 0x2
 
     aput-object v0, v6, v9
 
+    .line 131
     const-string v0, "CREATE TABLE story_map (sec_media_id INTEGER, story_id INTEGER)"
 
     const/4 v9, 0x3
 
     aput-object v0, v6, v9
 
+    .line 132
     const-string v0, "CREATE TABLE hide_album (bucket_id INTEGER, is_hide INTEGER)"
 
     const/4 v9, 0x4
 
     aput-object v0, v6, v9
 
+    .line 133
     const-string v0, "CREATE TABLE location (sec_media_id INTEGER, addr TEXT, latitude REAL, longitude REAL)"
 
     const/4 v9, 0x5
 
     aput-object v0, v6, v9
 
+    .line 134
     const-string v0, "CREATE TABLE analyze_info (sec_media_id INTEGER, info TEXT)"
 
     const/4 v9, 0x6
 
     aput-object v0, v6, v9
 
+    .line 135
     const-string v0, "CREATE TABLE album (_id INTEGER PRIMARY KEY, __bucketID INTEGER, __absPath TEXT, __Title TEXT, folder_id INTEGER, folder_name TEXT, default_cover_path TEXT, cover_path TEXT, cover_rect TEXT, album_order INTEGER, album_count INTEGER, __ishide INTEGER, __sefFileType INTEGER, __isDrm INTEGER, __dateModified INTEGER, __volumeName TEXT, album_sync_status INTEGER DEFAULT 0, __coverSyncRecordId TEXT, __coverSyncData TEXT, __coverSyncDirty INTEGER, __restoreTimestamp INTEGER DEFAULT 0)"
 
     const/4 v9, 0x7
 
     aput-object v0, v6, v9
 
+    .line 136
     const-string v0, "CREATE TABLE mxalbum (_id INTEGER PRIMARY KEY, __bucketID INTEGER, __absPath TEXT, __Title TEXT, folder_id INTEGER, __albumType INTEGER, __dateModified INTEGER, __volumeName TEXT, album_count INTEGER, __ishide INTEGER)"
 
     const/16 v9, 0x8
 
     aput-object v0, v6, v9
 
+    .line 137
     const-string v0, "CREATE TABLE people (sec_media_id INTEGER, people_id INTEGER, name TEXT)"
 
     const/16 v9, 0x9
 
     aput-object v0, v6, v9
 
+    .line 138
     const-string v0, "CREATE TABLE relationship (sec_media_id INTEGER, people_id INTEGER, relationship INTEGER)"
 
     const/16 v9, 0xa
 
     aput-object v0, v6, v9
 
+    .line 139
     const-string v0, "CREATE TABLE trash (_id INTEGER, __width INTEGER, __height INTEGER)"
 
     const/16 v9, 0xb
 
     aput-object v0, v6, v9
 
+    .line 140
     const-string v0, "CREATE TABLE log (_id INTEGER PRIMARY KEY, __category INTEGER, __timestamp TEXT, hash TEXT, volume TEXT, __log TEXT)"
 
     const/16 v9, 0xc
 
     aput-object v0, v6, v9
 
-    .line 120
+    .line 127
+    nop
+
+    .line 142
     const/4 v9, 0x0
 
-    :goto_db
-    if-ge v9, v5, :cond_e9
+    :goto_2
+    if-lt v9, v5, :cond_14
 
-    aget-object v0, v6, v9
-    :try_end_df
-    .catchall {:try_start_25 .. :try_end_df} :catchall_321
-
-    :try_start_df
-    iget-object v10, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
-
-    invoke-virtual {v10, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
-    :try_end_e4
-    .catch Ljava/lang/Exception; {:try_start_df .. :try_end_e4} :catch_e5
-    .catchall {:try_start_df .. :try_end_e4} :catchall_321
-
-    goto :goto_e6
-
-    :catch_e5
-    move-exception v0
-
-    :goto_e6
-    add-int/lit8 v9, v9, 0x1
-
-    goto :goto_db
-
-    .line 122
-    :cond_e9
-    :try_start_e9
+    .line 144
     const-string v0, "external"
 
     invoke-static {v0}, Landroid/provider/MediaStore$Files;->getContentUri(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v10
-    :try_end_ef
-    .catchall {:try_start_e9 .. :try_end_ef} :catchall_321
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 123
+    .line 145
     nop
 
-    .line 125
-    :try_start_f0
+    .line 147
+    :try_start_2
     invoke-virtual/range {p0 .. p0}, Lcom/mahdi/galleryport/SecMediaProvider;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -1326,9 +1475,11 @@
 
     move-result-object v9
 
-    sget-object v11, Lcom/mahdi/galleryport/SecMediaProvider;->COLS:[Ljava/lang/String;
-
+    .line 148
     const-string v12, "media_type IN (1,3)"
+
+    .line 147
+    const/4 v11, 0x0
 
     const/4 v13, 0x0
 
@@ -1337,21 +1488,20 @@
     invoke-virtual/range {v9 .. v14}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
 
     move-result-object v0
-    :try_end_102
-    .catch Ljava/lang/Exception; {:try_start_f0 .. :try_end_102} :catch_104
-    .catchall {:try_start_f0 .. :try_end_102} :catchall_321
+    :try_end_2
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 129
+    .line 149
     move-object v5, v0
 
-    goto :goto_10d
+    goto :goto_3
 
-    .line 127
-    :catch_104
+    :catch_0
     move-exception v0
 
-    .line 128
-    :try_start_105
+    .line 150
+    :try_start_3
     const-string v5, "SecMediaProvider"
 
     const-string v6, "mirror query failed"
@@ -1360,48 +1510,39 @@
 
     move-object v5, v4
 
-    .line 130
-    :goto_10d
-    if-eqz v5, :cond_317
+    .line 152
+    :goto_3
+    if-eqz v5, :cond_13
 
-    .line 131
+    .line 153
     iget-object v0, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
 
     invoke-virtual {v0}, Landroid/database/sqlite/SQLiteDatabase;->beginTransaction()V
-    :try_end_114
-    .catchall {:try_start_105 .. :try_end_114} :catchall_321
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
 
-    .line 133
-    :try_start_114
+    .line 155
+    :try_start_4
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 134
+    .line 156
     new-instance v6, Ljava/util/ArrayList;
 
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
 
-    .line 135
+    .line 157
     sget-object v9, Lcom/mahdi/galleryport/SecMediaProvider;->COLS:[Ljava/lang/String;
 
     array-length v10, v9
 
     const/4 v11, 0x0
 
-    :goto_122
-    if-ge v11, v10, :cond_12c
+    :goto_4
+    if-lt v11, v10, :cond_12
 
-    aget-object v12, v9, v11
-
-    invoke-interface {v6, v12}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    add-int/lit8 v11, v11, 0x1
-
-    goto :goto_122
-
-    .line 136
-    :cond_12c
+    .line 158
     const-string v9, "__id"
 
     invoke-interface {v6, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -1414,7 +1555,7 @@
 
     invoke-interface {v6, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 137
+    .line 159
     const-string v9, "__dateTaken"
 
     invoke-interface {v6, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -1423,7 +1564,7 @@
 
     invoke-interface {v6, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 138
+    .line 160
     const-string v9, "__Title"
 
     invoke-interface {v6, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -1432,7 +1573,7 @@
 
     invoke-interface {v6, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 139
+    .line 161
     const-string v9, "__volumeName"
 
     invoke-interface {v6, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -1441,7 +1582,7 @@
 
     invoke-interface {v6, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 140
+    .line 162
     const-string v9, "__Type"
 
     invoke-interface {v6, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -1454,7 +1595,7 @@
 
     invoke-interface {v6, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 141
+    .line 163
     const-string v9, "__orientation"
 
     invoke-interface {v6, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -1463,26 +1604,17 @@
 
     invoke-interface {v6, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 142
+    .line 164
     const/4 v9, 0x0
 
-    :goto_173
+    :goto_5
     invoke-interface {v6}, Ljava/util/List;->size()I
 
     move-result v10
 
-    if-ge v9, v10, :cond_181
+    if-lt v9, v10, :cond_11
 
-    const-string v10, "?,"
-
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    add-int/lit8 v9, v9, 0x1
-
-    goto :goto_173
-
-    .line 143
-    :cond_181
+    .line 165
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
     move-result v9
@@ -1491,16 +1623,12 @@
 
     invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->setLength(I)V
 
-    .line 144
+    .line 166
     new-instance v8, Ljava/lang/StringBuilder;
-
-    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v9, "INSERT INTO files ("
 
-    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v8
+    invoke-direct {v8, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-static {v6}, Lcom/mahdi/galleryport/SecMediaProvider;->join(Ljava/util/List;)Ljava/lang/String;
 
@@ -1530,70 +1658,70 @@
 
     move-result-object v8
 
-    .line 145
+    .line 167
     const-string v0, "_id"
 
     invoke-interface {v5, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
     move-result v9
 
-    .line 146
+    .line 168
     const-string v0, "date_taken"
 
     invoke-interface {v5, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
     move-result v10
 
-    .line 147
+    .line 169
     const-string v0, "date_modified"
 
     invoke-interface {v5, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
     move-result v11
 
-    .line 148
+    .line 170
     const-string v0, "_display_name"
 
     invoke-interface {v5, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
     move-result v12
 
-    .line 149
+    .line 171
     const-string v0, "_data"
 
     invoke-interface {v5, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
     move-result v13
 
-    .line 150
+    .line 172
     const-string v0, "bucket_id"
 
     invoke-interface {v5, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
     move-result v14
 
-    .line 151
+    .line 173
     const-string v0, "media_type"
 
     invoke-interface {v5, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
     move-result v15
 
-    .line 152
+    .line 174
     const-string v0, "width"
 
     invoke-interface {v5, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
     move-result v4
 
-    .line 153
+    .line 175
     const-string v0, "height"
 
     invoke-interface {v5, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
     move-result v7
 
-    .line 154
+    .line 176
     const-string v0, "orientation"
 
     move-wide/from16 v16, v2
@@ -1602,119 +1730,119 @@
 
     move-result v2
 
-    .line 155
-    :goto_1ee
+    .line 177
+    nop
+
+    :goto_6
     invoke-interface {v5}, Landroid/database/Cursor;->moveToNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_2ff
+    if-nez v0, :cond_1
 
-    .line 156
+    .line 203
+    iget-object v0, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
+
+    invoke-virtual {v0}, Landroid/database/sqlite/SQLiteDatabase;->setTransactionSuccessful()V
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+
+    .line 204
+    nop
+
+    .line 205
+    :try_start_5
+    iget-object v0, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
+
+    invoke-virtual {v0}, Landroid/database/sqlite/SQLiteDatabase;->endTransaction()V
+
+    .line 206
+    invoke-interface {v5}, Landroid/database/Cursor;->close()V
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_1
+
+    goto/16 :goto_16
+
+    .line 178
+    :cond_1
+    :try_start_6
     invoke-interface {v6}, Ljava/util/List;->size()I
 
     move-result v0
 
     new-array v0, v0, [Ljava/lang/Object;
 
-    .line 157
+    .line 179
     const/4 v3, 0x0
 
-    :goto_1fb
+    :goto_7
     move-object/from16 v18, v6
 
     sget-object v6, Lcom/mahdi/galleryport/SecMediaProvider;->COLS:[Ljava/lang/String;
 
     array-length v6, v6
 
-    if-ge v3, v6, :cond_215
+    if-lt v3, v6, :cond_e
 
-    .line 158
-    invoke-interface {v5, v3}, Landroid/database/Cursor;->isNull(I)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_20a
-
-    const/4 v6, 0x0
-
-    goto :goto_20e
-
-    :cond_20a
-    invoke-interface {v5, v3}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
-
-    move-result-object v6
-
-    :goto_20e
-    aput-object v6, v0, v3
-
-    .line 157
-    add-int/lit8 v3, v3, 0x1
-
-    move-object/from16 v6, v18
-
-    goto :goto_1fb
-
-    .line 160
-    :cond_215
+    .line 183
     const-wide/16 v19, 0x0
 
-    if-ltz v9, :cond_21e
+    if-ltz v9, :cond_2
 
     invoke-interface {v5, v9}, Landroid/database/Cursor;->getLong(I)J
 
     move-result-wide v21
 
-    goto :goto_220
+    goto :goto_8
 
-    :cond_21e
+    :cond_2
     move-wide/from16 v21, v19
 
-    .line 161
-    :goto_220
-    if-ltz v10, :cond_22d
+    .line 184
+    :goto_8
+    if-ltz v10, :cond_3
 
     invoke-interface {v5, v10}, Landroid/database/Cursor;->isNull(I)Z
 
     move-result v3
 
-    if-nez v3, :cond_22d
+    if-nez v3, :cond_3
 
     invoke-interface {v5, v10}, Landroid/database/Cursor;->getLong(I)J
 
     move-result-wide v23
 
-    goto :goto_22f
+    goto :goto_9
 
-    :cond_22d
+    :cond_3
     move-wide/from16 v23, v19
 
-    .line 162
-    :goto_22f
-    if-ltz v11, :cond_23c
+    .line 185
+    :goto_9
+    if-ltz v11, :cond_4
 
     invoke-interface {v5, v11}, Landroid/database/Cursor;->isNull(I)Z
 
     move-result v3
 
-    if-nez v3, :cond_23c
+    if-nez v3, :cond_4
 
     invoke-interface {v5, v11}, Landroid/database/Cursor;->getLong(I)J
 
     move-result-wide v25
 
-    goto :goto_23e
+    goto :goto_a
 
-    :cond_23c
+    :cond_4
     move-wide/from16 v25, v19
 
-    .line 163
-    :goto_23e
+    .line 186
+    :goto_a
     sget-object v3, Lcom/mahdi/galleryport/SecMediaProvider;->COLS:[Ljava/lang/String;
 
     array-length v3, v3
 
-    .line 164
+    .line 187
     add-int/lit8 v6, v3, 0x1
 
     invoke-static/range {v21 .. v22}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1723,7 +1851,7 @@
 
     aput-object v27, v0, v3
 
-    .line 165
+    .line 188
     add-int/lit8 v3, v6, 0x1
 
     invoke-static/range {v21 .. v22}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1732,30 +1860,30 @@
 
     aput-object v21, v0, v6
 
-    .line 166
+    .line 189
     add-int/lit8 v6, v3, 0x1
 
     cmp-long v21, v23, v19
 
-    if-lez v21, :cond_25c
+    if-lez v21, :cond_5
 
     invoke-static/range {v23 .. v24}, Lcom/mahdi/galleryport/SecMediaProvider;->yearOf(J)I
 
     move-result v21
 
-    goto :goto_25e
+    goto :goto_b
 
-    :cond_25c
+    :cond_5
     const/16 v21, 0x0
 
-    :goto_25e
+    :goto_b
     invoke-static/range {v21 .. v21}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v21
 
     aput-object v21, v0, v3
 
-    .line 167
+    .line 190
     add-int/lit8 v3, v6, 0x1
 
     invoke-static/range {v23 .. v24}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1764,7 +1892,7 @@
 
     aput-object v21, v0, v6
 
-    .line 168
+    .line 191
     add-int/lit8 v6, v3, 0x1
 
     invoke-static/range {v25 .. v26}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1773,269 +1901,773 @@
 
     aput-object v21, v0, v3
 
-    .line 169
+    .line 192
     add-int/lit8 v3, v6, 0x1
 
-    if-ltz v12, :cond_27d
+    if-ltz v12, :cond_6
 
     invoke-interface {v5, v12}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
 
     move-result-object v21
 
-    goto :goto_27f
+    goto :goto_c
 
-    :cond_27d
+    :cond_6
     const/16 v21, 0x0
 
-    :goto_27f
+    :goto_c
     aput-object v21, v0, v6
 
-    .line 170
+    .line 193
     add-int/lit8 v6, v3, 0x1
 
-    if-ltz v13, :cond_28a
+    if-ltz v13, :cond_7
 
     invoke-interface {v5, v13}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
 
     move-result-object v21
 
-    goto :goto_28c
+    goto :goto_d
 
-    :cond_28a
+    :cond_7
     const/16 v21, 0x0
 
-    :goto_28c
+    :goto_d
     aput-object v21, v0, v3
 
-    .line 171
+    .line 194
     add-int/lit8 v3, v6, 0x1
 
     const-string v21, "external_primary"
 
     aput-object v21, v0, v6
 
-    .line 172
+    .line 195
     add-int/lit8 v6, v3, 0x1
 
-    if-ltz v14, :cond_29c
+    if-ltz v14, :cond_8
 
     invoke-interface {v5, v14}, Landroid/database/Cursor;->getLong(I)J
 
     move-result-wide v19
 
-    :cond_29c
+    :cond_8
     invoke-static/range {v19 .. v20}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v19
 
     aput-object v19, v0, v3
 
-    .line 173
+    .line 196
     add-int/lit8 v3, v6, 0x1
 
-    if-ltz v15, :cond_2ab
+    if-ltz v15, :cond_9
 
     invoke-interface {v5, v15}, Landroid/database/Cursor;->getInt(I)I
 
     move-result v19
 
-    goto :goto_2ad
+    goto :goto_e
 
-    :cond_2ab
+    :cond_9
     const/16 v19, 0x0
 
-    :goto_2ad
+    :goto_e
     invoke-static/range {v19 .. v19}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v19
 
     aput-object v19, v0, v6
 
-    .line 174
+    .line 197
     add-int/lit8 v6, v3, 0x1
 
-    if-ltz v4, :cond_2bc
+    if-ltz v4, :cond_a
 
     invoke-interface {v5, v4}, Landroid/database/Cursor;->getInt(I)I
 
     move-result v19
 
-    goto :goto_2be
+    goto :goto_f
 
-    :cond_2bc
+    :cond_a
     const/16 v19, 0x0
 
-    :goto_2be
+    :goto_f
     invoke-static/range {v19 .. v19}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v19
 
     aput-object v19, v0, v3
 
-    .line 175
+    .line 198
     add-int/lit8 v3, v6, 0x1
 
-    if-ltz v7, :cond_2cd
+    if-ltz v7, :cond_b
 
     invoke-interface {v5, v7}, Landroid/database/Cursor;->getInt(I)I
 
     move-result v19
 
-    goto :goto_2cf
+    goto :goto_10
 
-    :cond_2cd
+    :cond_b
     const/16 v19, 0x0
 
-    :goto_2cf
+    :goto_10
     invoke-static/range {v19 .. v19}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v19
 
     aput-object v19, v0, v6
 
-    .line 176
+    .line 199
     add-int/lit8 v6, v3, 0x1
 
-    if-ltz v2, :cond_2de
+    if-ltz v2, :cond_c
 
     invoke-interface {v5, v2}, Landroid/database/Cursor;->getInt(I)I
 
     move-result v19
 
-    goto :goto_2e0
+    goto :goto_11
 
-    :cond_2de
+    :cond_c
     const/16 v19, 0x0
 
-    :goto_2e0
+    :goto_11
     invoke-static/range {v19 .. v19}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v19
 
     aput-object v19, v0, v3
 
-    .line 177
-    if-ltz v15, :cond_2ed
+    .line 200
+    if-ltz v15, :cond_d
 
     invoke-interface {v5, v15}, Landroid/database/Cursor;->getInt(I)I
 
     move-result v3
 
-    goto :goto_2ee
+    goto :goto_12
 
-    :cond_2ed
+    :cond_d
     const/4 v3, 0x0
 
-    :goto_2ee
+    :goto_12
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
 
     aput-object v3, v0, v6
-    :try_end_2f4
-    .catchall {:try_start_114 .. :try_end_2f4} :catchall_30d
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_0
 
-    .line 178
-    :try_start_2f4
+    .line 201
+    :try_start_7
     iget-object v3, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
 
     invoke-virtual {v3, v8, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;[Ljava/lang/Object;)V
-    :try_end_2f9
-    .catch Ljava/lang/Exception; {:try_start_2f4 .. :try_end_2f9} :catch_2fa
-    .catchall {:try_start_2f4 .. :try_end_2f9} :catchall_30d
+    :try_end_7
+    .catch Ljava/lang/Exception; {:try_start_7 .. :try_end_7} :catch_1
+    .catchall {:try_start_7 .. :try_end_7} :catchall_0
 
-    goto :goto_2fb
+    goto :goto_13
 
-    :catch_2fa
+    :catch_1
     move-exception v0
 
-    .line 179
-    :goto_2fb
+    :goto_13
     move-object/from16 v6, v18
 
-    goto/16 :goto_1ee
+    goto/16 :goto_6
 
     .line 180
-    :cond_2ff
-    :try_start_2ff
-    iget-object v0, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
+    :cond_e
+    :try_start_8
+    sget-object v6, Lcom/mahdi/galleryport/SecMediaProvider;->COLS:[Ljava/lang/String;
 
-    invoke-virtual {v0}, Landroid/database/sqlite/SQLiteDatabase;->setTransactionSuccessful()V
-    :try_end_304
-    .catchall {:try_start_2ff .. :try_end_304} :catchall_30d
+    aget-object v6, v6, v3
 
-    .line 182
-    :try_start_304
-    iget-object v0, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
+    invoke-interface {v5, v6}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
 
-    invoke-virtual {v0}, Landroid/database/sqlite/SQLiteDatabase;->endTransaction()V
+    move-result v6
 
-    .line 183
-    invoke-interface {v5}, Landroid/database/Cursor;->close()V
+    .line 181
+    if-ltz v6, :cond_10
 
-    .line 184
-    goto :goto_319
+    invoke-interface {v5, v6}, Landroid/database/Cursor;->isNull(I)Z
 
-    .line 182
-    :catchall_30d
+    move-result v19
+
+    if-eqz v19, :cond_f
+
+    goto :goto_14
+
+    :cond_f
+    invoke-interface {v5, v6}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+
+    move-result-object v6
+
+    goto :goto_15
+
+    :cond_10
+    :goto_14
+    const/4 v6, 0x0
+
+    :goto_15
+    aput-object v6, v0, v3
+
+    .line 179
+    add-int/lit8 v3, v3, 0x1
+
+    move-object/from16 v6, v18
+
+    goto/16 :goto_7
+
+    .line 164
+    :cond_11
+    move-wide/from16 v16, v2
+
+    move-object/from16 v18, v6
+
+    const-string v2, "?,"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    add-int/lit8 v9, v9, 0x1
+
+    move-wide/from16 v2, v16
+
+    move-object/from16 v6, v18
+
+    const/4 v4, 0x0
+
+    const/4 v7, 0x0
+
+    goto/16 :goto_5
+
+    .line 157
+    :cond_12
+    move-wide/from16 v16, v2
+
+    move-object/from16 v18, v6
+
+    aget-object v2, v9, v11
+
+    move-object/from16 v3, v18
+
+    invoke-interface {v3, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_0
+
+    add-int/lit8 v11, v11, 0x1
+
+    move-object v6, v3
+
+    move-wide/from16 v2, v16
+
+    const/4 v4, 0x0
+
+    const/4 v7, 0x0
+
+    goto/16 :goto_4
+
+    .line 204
+    :catchall_0
     move-exception v0
 
+    .line 205
+    :try_start_9
     iget-object v2, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
 
     invoke-virtual {v2}, Landroid/database/sqlite/SQLiteDatabase;->endTransaction()V
 
-    .line 183
+    .line 206
     invoke-interface {v5}, Landroid/database/Cursor;->close()V
 
-    .line 184
+    .line 207
     throw v0
 
-    .line 130
-    :cond_317
+    .line 152
+    :cond_13
     move-wide/from16 v16, v2
 
-    .line 186
-    :goto_319
+    .line 209
+    :goto_16
     move-wide/from16 v2, v16
 
     iput-wide v2, v1, Lcom/mahdi/galleryport/SecMediaProvider;->dbBuiltAt:J
 
-    .line 187
+    .line 210
     iget-object v0, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
-    :try_end_31f
-    .catchall {:try_start_304 .. :try_end_31f} :catchall_321
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_1
 
     monitor-exit p0
 
     return-object v0
 
-    .line 85
-    :catchall_321
+    .line 142
+    :cond_14
+    :try_start_a
+    aget-object v0, v6, v9
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_1
+
+    :try_start_b
+    iget-object v4, v1, Lcom/mahdi/galleryport/SecMediaProvider;->db:Landroid/database/sqlite/SQLiteDatabase;
+
+    invoke-virtual {v4, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+    :try_end_b
+    .catch Ljava/lang/Exception; {:try_start_b .. :try_end_b} :catch_2
+    .catchall {:try_start_b .. :try_end_b} :catchall_1
+
+    goto :goto_17
+
+    :catch_2
+    move-exception v0
+
+    :goto_17
+    add-int/lit8 v9, v9, 0x1
+
+    const/4 v4, 0x0
+
+    const/4 v7, 0x0
+
+    goto/16 :goto_2
+
+    .line 97
+    :cond_15
+    :try_start_c
+    aget-object v4, v5, v8
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v7, ","
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    add-int/lit8 v8, v8, 0x1
+
+    const/4 v4, 0x0
+
+    const/4 v7, 0x0
+
+    goto/16 :goto_1
+
+    .line 96
+    :cond_16
+    aget-object v4, v5, v8
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v7, " TEXT,"
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_1
+
+    add-int/lit8 v8, v8, 0x1
+
+    const/4 v4, 0x0
+
+    const/4 v7, 0x0
+
+    goto/16 :goto_0
+
+    .line 90
+    :catchall_1
     move-exception v0
 
     monitor-exit p0
 
-    goto :goto_325
+    goto :goto_19
 
-    :goto_324
+    :goto_18
     throw v0
 
-    :goto_325
-    goto :goto_324
+    :goto_19
+    goto :goto_18
+.end method
+
+.method private declared-synchronized rawSql(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+    .locals 13
+
+    monitor-enter p0
+
+    .line 264
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    :goto_0
+    const/16 v2, 0x28
+
+    const/4 v3, 0x1
+
+    if-lt v1, v2, :cond_0
+
+    .line 300
+    :try_start_0
+    new-instance p1, Landroid/database/MatrixCursor;
+
+    new-array p2, v3, [Ljava/lang/String;
+
+    const-string v1, "_id"
+
+    aput-object v1, p2, v0
+
+    invoke-direct {p1, p2}, Landroid/database/MatrixCursor;-><init>([Ljava/lang/String;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit p0
+
+    return-object p1
+
+    .line 263
+    :catchall_0
+    move-exception p1
+
+    goto/16 :goto_5
+
+    .line 265
+    :cond_0
+    nop
+
+    .line 267
+    const/4 v2, 0x0
+
+    :try_start_1
+    invoke-direct {p0}, Lcom/mahdi/galleryport/SecMediaProvider;->mirror()Landroid/database/sqlite/SQLiteDatabase;
+
+    move-result-object v4
+
+    invoke-virtual {v4, p1, p2}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+
+    move-result-object v2
+
+    .line 268
+    invoke-interface {v2}, Landroid/database/Cursor;->getCount()I
+
+    .line 269
+    invoke-interface {v2}, Landroid/database/Cursor;->moveToFirst()Z
+
+    .line 270
+    const/4 v4, -0x1
+
+    invoke-interface {v2, v4}, Landroid/database/Cursor;->moveToPosition(I)Z
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    .line 271
+    monitor-exit p0
+
+    return-object v2
+
+    .line 272
+    :catch_0
+    move-exception v4
+
+    .line 273
+    if-eqz v2, :cond_1
+
+    :try_start_2
+    invoke-interface {v2}, Landroid/database/Cursor;->close()V
+    :try_end_2
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_1
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    goto :goto_1
+
+    :catch_1
+    move-exception v2
+
+    .line 274
+    :cond_1
+    :goto_1
+    :try_start_3
+    invoke-virtual {v4}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 275
+    sget-object v4, Lcom/mahdi/galleryport/SecMediaProvider;->NO_COL:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v4, v2}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v4
+
+    .line 276
+    sget-object v5, Lcom/mahdi/galleryport/SecMediaProvider;->NO_TABLE:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v5, v2}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v5
+
+    .line 277
+    nop
+
+    .line 278
+    invoke-virtual {v4}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_4
+
+    .line 279
+    invoke-virtual {v4, v3}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 280
+    const/16 v5, 0x2e
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->lastIndexOf(I)I
+
+    move-result v5
+
+    .line 281
+    if-ltz v5, :cond_2
+
+    add-int/lit8 v5, v5, 0x1
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 282
+    :cond_2
+    sget-object v5, Lcom/mahdi/galleryport/SecMediaProvider;->TABLES:[Ljava/lang/String;
+
+    array-length v6, v5
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    :goto_2
+    if-lt v7, v6, :cond_3
+
+    .line 286
+    goto :goto_4
+
+    .line 282
+    :cond_3
+    aget-object v9, v5, v7
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
+    .line 283
+    :try_start_4
+    invoke-direct {p0}, Lcom/mahdi/galleryport/SecMediaProvider;->mirror()Landroid/database/sqlite/SQLiteDatabase;
+
+    move-result-object v10
+
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    const-string v12, "ALTER TABLE "
+
+    invoke-direct {v11, v12}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v11, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    const-string v11, " ADD COLUMN "
+
+    invoke-virtual {v9, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    invoke-virtual {v9, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    const-string v11, " TEXT"
+
+    invoke-virtual {v9, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v10, v9}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+    :try_end_4
+    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_2
+    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+
+    const/4 v8, 0x1
+
+    goto :goto_3
+
+    .line 284
+    :catch_2
+    move-exception v9
+
+    .line 282
+    :goto_3
+    add-int/lit8 v7, v7, 0x1
+
+    goto :goto_2
+
+    .line 286
+    :cond_4
+    :try_start_5
+    invoke-virtual {v5}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_5
+
+    .line 287
+    invoke-virtual {v5, v3}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v4
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_0
+
+    .line 289
+    :try_start_6
+    invoke-direct {p0}, Lcom/mahdi/galleryport/SecMediaProvider;->mirror()Landroid/database/sqlite/SQLiteDatabase;
+
+    move-result-object v5
+
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    const-string v7, "CREATE TABLE IF NOT EXISTS "
+
+    invoke-direct {v6, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    .line 290
+    const-string v6, " (_id INTEGER, sec_media_id INTEGER, __id INTEGER, __absID INTEGER)"
+
+    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 289
+    invoke-virtual {v5, v4}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+    :try_end_6
+    .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_6} :catch_3
+    .catchall {:try_start_6 .. :try_end_6} :catchall_0
+
+    .line 291
+    nop
+
+    .line 292
+    const/4 v8, 0x1
+
+    goto :goto_4
+
+    :catch_3
+    move-exception v4
+
+    .line 294
+    :cond_5
+    const/4 v8, 0x0
+
+    :goto_4
+    if-nez v8, :cond_6
+
+    .line 295
+    :try_start_7
+    const-string p2, "SecMediaProvider"
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v4, "raw_sql failed: "
+
+    invoke-direct {v1, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " sql="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p2, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 296
+    new-instance p1, Landroid/database/MatrixCursor;
+
+    new-array p2, v3, [Ljava/lang/String;
+
+    const-string v1, "_id"
+
+    aput-object v1, p2, v0
+
+    invoke-direct {p1, p2}, Landroid/database/MatrixCursor;-><init>([Ljava/lang/String;)V
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_0
+
+    monitor-exit p0
+
+    return-object p1
+
+    .line 264
+    :cond_6
+    add-int/lit8 v1, v1, 0x1
+
+    goto/16 :goto_0
+
+    .line 263
+    :goto_5
+    monitor-exit p0
+
+    goto :goto_7
+
+    :goto_6
+    throw p1
+
+    :goto_7
+    goto :goto_6
 .end method
 
 .method private static yearOf(J)I
-    .registers 3
+    .locals 1
 
-    .line 191
+    .line 214
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v0
 
-    .line 192
+    .line 215
     invoke-virtual {v0, p0, p1}, Ljava/util/Calendar;->setTimeInMillis(J)V
 
-    .line 193
+    .line 216
     const/4 p0, 0x1
 
     invoke-virtual {v0, p0}, Ljava/util/Calendar;->get(I)I
@@ -2047,40 +2679,51 @@
 
 
 # virtual methods
-.method public delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I
-    .registers 6
+.method public call(Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
+    .locals 0
 
-    .line 262
+    .line 306
+    new-instance p1, Landroid/os/Bundle;
+
+    invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
+
+    return-object p1
+.end method
+
+.method public delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I
+    .locals 2
+
+    .line 348
     invoke-virtual {p1}, Landroid/net/Uri;->getPath()Ljava/lang/String;
 
     move-result-object v0
 
-    if-nez v0, :cond_9
+    if-nez v0, :cond_0
 
     const-string p1, ""
 
-    goto :goto_d
+    goto :goto_0
 
-    :cond_9
+    :cond_0
     invoke-virtual {p1}, Landroid/net/Uri;->getPath()Ljava/lang/String;
 
     move-result-object p1
 
-    :goto_d
+    :goto_0
     invoke-direct {p0, p1}, Lcom/mahdi/galleryport/SecMediaProvider;->mapPath(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object p1
 
-    .line 263
+    .line 349
     const/4 v0, 0x0
 
-    if-nez p1, :cond_15
+    if-nez p1, :cond_1
 
     return v0
 
-    .line 264
-    :cond_15
-    :try_start_15
+    .line 350
+    :cond_1
+    :try_start_0
     invoke-virtual {p0}, Lcom/mahdi/galleryport/SecMediaProvider;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -2092,13 +2735,13 @@
     invoke-virtual {v1, p1, p2, p3}, Landroid/content/ContentResolver;->delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I
 
     move-result p1
-    :try_end_21
-    .catch Ljava/lang/Exception; {:try_start_15 .. :try_end_21} :catch_22
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     return p1
 
-    .line 265
-    :catch_22
+    .line 351
+    :catch_0
     move-exception p1
 
     const-string p2, "SecMediaProvider"
@@ -2111,48 +2754,48 @@
 .end method
 
 .method public getType(Landroid/net/Uri;)Ljava/lang/String;
-    .registers 2
+    .locals 0
 
-    .line 250
+    .line 336
     const-string p1, "vnd.android.cursor.dir/secmedia"
 
     return-object p1
 .end method
 
 .method public insert(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;
-    .registers 5
+    .locals 2
 
-    .line 254
+    .line 340
     invoke-virtual {p1}, Landroid/net/Uri;->getPath()Ljava/lang/String;
 
     move-result-object v0
 
-    if-nez v0, :cond_9
+    if-nez v0, :cond_0
 
     const-string p1, ""
 
-    goto :goto_d
+    goto :goto_0
 
-    :cond_9
+    :cond_0
     invoke-virtual {p1}, Landroid/net/Uri;->getPath()Ljava/lang/String;
 
     move-result-object p1
 
-    :goto_d
+    :goto_0
     invoke-direct {p0, p1}, Lcom/mahdi/galleryport/SecMediaProvider;->mapPath(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object p1
 
-    .line 255
+    .line 341
     const/4 v0, 0x0
 
-    if-nez p1, :cond_15
+    if-nez p1, :cond_1
 
     return-object v0
 
-    .line 256
-    :cond_15
-    :try_start_15
+    .line 342
+    :cond_1
+    :try_start_0
     invoke-virtual {p0}, Lcom/mahdi/galleryport/SecMediaProvider;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -2164,13 +2807,13 @@
     invoke-virtual {v1, p1, p2}, Landroid/content/ContentResolver;->insert(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;
 
     move-result-object p1
-    :try_end_21
-    .catch Ljava/lang/Exception; {:try_start_15 .. :try_end_21} :catch_22
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     return-object p1
 
-    .line 257
-    :catch_22
+    .line 343
+    :catch_0
     move-exception p1
 
     const-string p2, "SecMediaProvider"
@@ -2183,55 +2826,115 @@
 .end method
 
 .method public onCreate()Z
-    .registers 2
+    .locals 1
 
-    .line 83
+    .line 88
     const/4 v0, 0x1
 
     return v0
 .end method
 
-.method public query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
-    .registers 16
+.method public openFile(Landroid/net/Uri;Ljava/lang/String;)Landroid/os/ParcelFileDescriptor;
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/FileNotFoundException;
+        }
+    .end annotation
 
-    .line 206
+    .line 311
+    invoke-virtual {p1}, Landroid/net/Uri;->getPath()Ljava/lang/String;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    const-string v0, ""
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p1}, Landroid/net/Uri;->getPath()Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_0
+    invoke-direct {p0, v0}, Lcom/mahdi/galleryport/SecMediaProvider;->mapPath(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v0
+
+    .line 312
+    if-eqz v0, :cond_1
+
+    .line 313
+    invoke-virtual {p0}, Lcom/mahdi/galleryport/SecMediaProvider;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v0, p2}, Landroid/content/ContentResolver;->openFileDescriptor(Landroid/net/Uri;Ljava/lang/String;)Landroid/os/ParcelFileDescriptor;
+
+    move-result-object p1
+
+    return-object p1
+
+    .line 312
+    :cond_1
+    new-instance p2, Ljava/io/FileNotFoundException;
+
+    invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p2, p1}, Ljava/io/FileNotFoundException;-><init>(Ljava/lang/String;)V
+
+    throw p2
+.end method
+
+.method public query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+    .locals 10
+
+    .line 229
     const-string v0, "_id"
 
     invoke-virtual {p1}, Landroid/net/Uri;->getPath()Ljava/lang/String;
 
     move-result-object v1
 
-    if-nez v1, :cond_b
+    if-nez v1, :cond_0
 
     const-string v1, ""
 
-    goto :goto_f
+    goto :goto_0
 
-    :cond_b
+    :cond_0
     invoke-virtual {p1}, Landroid/net/Uri;->getPath()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 208
-    :goto_f
+    .line 231
+    :goto_0
     const/4 v2, 0x0
 
     const/4 v3, 0x1
 
-    :try_start_11
+    :try_start_0
     const-string v4, "/raw_sql"
 
     invoke-virtual {v1, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_3a
+    if-eqz v4, :cond_3
 
-    .line 209
+    .line 232
     nop
 
-    .line 210
-    if-eqz p3, :cond_30
+    .line 233
+    if-eqz p3, :cond_2
 
     invoke-virtual {p3}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -2241,25 +2944,21 @@
 
     move-result p5
 
-    if-eqz p5, :cond_27
+    if-eqz p5, :cond_1
 
-    goto :goto_30
+    goto :goto_1
 
-    .line 211
-    :cond_27
-    invoke-direct {p0}, Lcom/mahdi/galleryport/SecMediaProvider;->mirror()Landroid/database/sqlite/SQLiteDatabase;
-
-    move-result-object p5
-
-    invoke-virtual {p5, p3, p4}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+    .line 234
+    :cond_1
+    invoke-direct {p0, p3, p4}, Lcom/mahdi/galleryport/SecMediaProvider;->rawSql(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
 
     move-result-object p1
 
     return-object p1
 
-    .line 210
-    :cond_30
-    :goto_30
+    .line 233
+    :cond_2
+    :goto_1
     new-instance p4, Landroid/database/MatrixCursor;
 
     new-array p5, v3, [Ljava/lang/String;
@@ -2270,16 +2969,16 @@
 
     return-object p4
 
-    .line 213
-    :cond_3a
+    .line 236
+    :cond_3
     invoke-direct {p0, v1}, Lcom/mahdi/galleryport/SecMediaProvider;->mapPath(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v5
 
-    .line 214
-    if-eqz v5, :cond_51
+    .line 237
+    if-eqz v5, :cond_4
 
-    .line 215
+    .line 238
     invoke-virtual {p0}, Lcom/mahdi/galleryport/SecMediaProvider;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -2288,6 +2987,10 @@
 
     move-result-object v4
 
+    .line 239
+    nop
+
+    .line 238
     move-object v6, p2
 
     move-object v7, p3
@@ -2299,52 +3002,45 @@
     invoke-virtual/range {v4 .. v9}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
 
     move-result-object p1
-    :try_end_50
-    .catch Ljava/lang/Exception; {:try_start_11 .. :try_end_50} :catch_62
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     return-object p1
 
-    .line 225
-    :cond_51
-    nop
-
-    .line 226
+    .line 249
+    :cond_4
     new-instance p1, Landroid/database/MatrixCursor;
 
-    if-eqz p2, :cond_5a
+    if-eqz p2, :cond_5
 
     array-length p3, p2
 
-    if-lez p3, :cond_5a
+    if-lez p3, :cond_5
 
-    .line 227
-    goto :goto_5e
+    .line 250
+    goto :goto_2
 
-    :cond_5a
+    :cond_5
     new-array p2, v3, [Ljava/lang/String;
 
     aput-object v0, p2, v2
 
-    :goto_5e
+    .line 249
+    :goto_2
     invoke-direct {p1, p2}, Landroid/database/MatrixCursor;-><init>([Ljava/lang/String;)V
 
-    .line 226
     return-object p1
 
-    .line 218
-    :catch_62
+    .line 241
+    :catch_0
     move-exception p4
 
-    .line 219
+    .line 242
     new-instance p5, Ljava/lang/StringBuilder;
-
-    invoke-direct {p5}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v1, "query failed "
 
-    invoke-virtual {p5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p5
+    invoke-direct {p5, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {p5, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -2368,34 +3064,37 @@
 
     invoke-static {p3, p1, p4}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 221
-    if-eqz p2, :cond_8b
+    .line 244
+    if-eqz p2, :cond_6
 
     array-length p1, p2
 
-    if-lez p1, :cond_8b
+    if-lez p1, :cond_6
 
-    .line 222
-    goto :goto_8f
+    .line 245
+    goto :goto_3
 
-    :cond_8b
+    :cond_6
     new-array p2, v3, [Ljava/lang/String;
 
     aput-object v0, p2, v2
 
-    .line 223
-    :goto_8f
-    :try_start_8f
+    .line 244
+    :goto_3
+    nop
+
+    .line 246
+    :try_start_1
     new-instance p1, Landroid/database/MatrixCursor;
 
     invoke-direct {p1, p2}, Landroid/database/MatrixCursor;-><init>([Ljava/lang/String;)V
-    :try_end_94
-    .catch Ljava/lang/Exception; {:try_start_8f .. :try_end_94} :catch_95
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
 
     return-object p1
 
-    .line 224
-    :catch_95
+    .line 247
+    :catch_1
     move-exception p1
 
     new-instance p1, Landroid/database/MatrixCursor;
@@ -2410,39 +3109,39 @@
 .end method
 
 .method public update(Landroid/net/Uri;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
-    .registers 7
+    .locals 2
 
-    .line 270
+    .line 356
     invoke-virtual {p1}, Landroid/net/Uri;->getPath()Ljava/lang/String;
 
     move-result-object v0
 
-    if-nez v0, :cond_9
+    if-nez v0, :cond_0
 
     const-string p1, ""
 
-    goto :goto_d
+    goto :goto_0
 
-    :cond_9
+    :cond_0
     invoke-virtual {p1}, Landroid/net/Uri;->getPath()Ljava/lang/String;
 
     move-result-object p1
 
-    :goto_d
+    :goto_0
     invoke-direct {p0, p1}, Lcom/mahdi/galleryport/SecMediaProvider;->mapPath(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object p1
 
-    .line 271
+    .line 357
     const/4 v0, 0x0
 
-    if-nez p1, :cond_15
+    if-nez p1, :cond_1
 
     return v0
 
-    .line 272
-    :cond_15
-    :try_start_15
+    .line 358
+    :cond_1
+    :try_start_0
     invoke-virtual {p0}, Lcom/mahdi/galleryport/SecMediaProvider;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -2454,13 +3153,13 @@
     invoke-virtual {v1, p1, p2, p3, p4}, Landroid/content/ContentResolver;->update(Landroid/net/Uri;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
     move-result p1
-    :try_end_21
-    .catch Ljava/lang/Exception; {:try_start_15 .. :try_end_21} :catch_22
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     return p1
 
-    .line 273
-    :catch_22
+    .line 359
+    :catch_0
     move-exception p1
 
     const-string p2, "SecMediaProvider"
