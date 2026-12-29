@@ -7,8 +7,14 @@
    them, classes implementing Samsung listener interfaces (e.g. the
    video thumbnail loader) fail to load with NoClassDefFoundError.
 3. Neutralise Samsung-only framework APIs on android.* classes:
-   - Build.VERSION SEM_PLATFORM_INT/SEM_INT/SEM_FIRST_SDK_INT field reads
-     -> 0 (app then selects its GedApiCompatImpl fallback, as designed).
+   - Build.VERSION SEM_PLATFORM_INT/SEM_INT -> 160000 (One UI 7) and
+     SEM_FIRST_SDK_INT -> 34. NOTE: 0 was tried first and crashed on
+     device (2026-12-30 bugreport): SEM=0 selects MediaUriGed, whose
+     getRawQueryUri() throws UnsupportedOperationException, while the
+     database layer still issues SecMp raw queries at startup
+     (ListDataPublisher.publishTimelineFakeData). With a Samsung SEM
+     value the app uses MediaUriSecU -> content://secmedia, which we
+     provide ourselves via SecMediaProvider (see provider/).
    - UserHandle SEM_* fields -> null.
    - sem* method calls on android.* -> safe defaults (void: nop;
      value: 0/null; builder-style: return receiver).
@@ -25,16 +31,35 @@ for feat in ('com.samsung.android.api.version.3001',
              'com.samsung.feature.samsung_experience_mobile'):
     s = s.replace(f'<uses-feature android:name="{feat}"/>',
                   f'<uses-feature android:name="{feat}" android:required="false"/>')
+# Register our own content://secmedia provider (Samsung MediaProvider
+# does not exist on non-Samsung devices; Gallery queries it at startup).
+PROVIDER = ('<provider android:authorities="secmedia" android:exported="true" '
+            'android:name="com.mahdi.galleryport.SecMediaProvider"/>')
+if 'android:authorities="secmedia"' not in s:
+    s = s.replace('</application>', PROVIDER + '</application>')
 open(manifest, 'w').write(s)
 
 smali_dirs = sorted(d for d in os.listdir(root) if d.startswith('smali'))
 dest = os.path.join(root, smali_dirs[-1])
 shutil.copytree(os.path.join(os.path.dirname(__file__), 'stubs'),
                 dest, dirs_exist_ok=True)
+provider_smali = os.path.join(os.path.dirname(__file__), 'provider-smali')
+if os.path.isdir(provider_smali):
+    shutil.copytree(provider_smali, dest, dirs_exist_ok=True)
+    print('secmedia provider smali copied')
+else:
+    print('WARNING: provider-smali missing; secmedia provider not included')
 
 SEM_FIELD = re.compile(
     r'(?P<indent>[ ]*)sget(?P<obj>-object)? (?P<reg>[vp]\d+), '
-    r'Landroid/os/(?:Build\$VERSION|UserHandle);->SEM\w+:[\w/$;]+')
+    r'Landroid/os/(?:Build\$VERSION|UserHandle);->(?P<field>SEM\w+):[\w/$;]+')
+
+def sem_value(field):
+    if field in ('SEM_PLATFORM_INT', 'SEM_INT'):
+        return '0x27100'  # 160000 = One UI 7
+    if field == 'SEM_FIRST_SDK_INT':
+        return '0x22'     # 34
+    return '0x0'
 SEM_CALL = re.compile(
     r'(?P<indent>[ ]*)invoke-(?:static|virtual|direct|super|interface)'
     r'(?P<range>/range)? \{(?P<regs>[^}]*)\}, '
@@ -73,7 +98,10 @@ for d in smali_dirs:
             t = open(p, errors='ignore').read()
             orig = t
             t = SEM_FIELD.sub(
-                lambda m: f"{m.group('indent')}const/4 {m.group('reg')}, 0x0", t)
+                lambda m: (f"{m.group('indent')}const/4 {m.group('reg')}, 0x0"
+                           if m.group('obj') else
+                           f"{m.group('indent')}const {m.group('reg')}, "
+                           f"{sem_value(m.group('field'))}"), t)
             t = SEM_CALL.sub(fix_sem_call, t)
             if t != orig:
                 open(p, 'w').write(t)
