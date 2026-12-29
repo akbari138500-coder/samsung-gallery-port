@@ -33,7 +33,6 @@
 .end method
 
 .method public getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 2
-    const-string v0, ""
-        return-object v0
+    .locals 0
+        return-object p2
 .end method

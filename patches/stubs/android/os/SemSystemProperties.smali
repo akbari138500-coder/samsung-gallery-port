@@ -8,7 +8,7 @@
 .end method
 .method public static get(Ljava/lang/String;)Ljava/lang/String;
     .locals 1
-    const/4 v0, 0x0
+    const-string v0, ""
     return-object v0
 .end method
 .method public static get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -21,12 +21,12 @@
 .end method
 .method public static getCountryCode()Ljava/lang/String;
     .locals 1
-    const/4 v0, 0x0
+    const-string v0, ""
     return-object v0
 .end method
 .method public static getCountryIso()Ljava/lang/String;
     .locals 1
-    const/4 v0, 0x0
+    const-string v0, ""
     return-object v0
 .end method
 .method public static getInt(Ljava/lang/String;I)I

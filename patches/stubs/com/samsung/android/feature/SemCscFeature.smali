@@ -8,9 +8,8 @@
 .end method
 
 .method public getBoolean(Ljava/lang/String;Z)Z
-    .locals 2
-    const/4 v0, 0x0
-        return v0
+    .locals 0
+        return p2
 .end method
 
 .method public static getInstance()Lcom/samsung/android/feature/SemCscFeature;
@@ -21,7 +20,6 @@
 .end method
 
 .method public getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 2
-    const-string v0, ""
-        return-object v0
+    .locals 0
+        return-object p2
 .end method
