@@ -19,8 +19,15 @@
    - sem* method calls on android.* -> safe defaults (void: nop;
      value: 0/null; builder-style: return receiver).
      semSetMarginsRelative -> AOSP setMarginsRelative (same semantics).
-   These calls are unguarded in places like album-list binding and
-   GalleryTextView, so they would crash with NoSuchMethodError.
+     These calls are unguarded in places like album-list binding and
+     GalleryTextView, so they would crash with NoSuchMethodError.
+   - sem* field accesses on android.* (iget/iput/sget/sput) -> 0/false/
+     null on read, nop on write. Samsung adds fields like
+     BitmapFactory$Options.semInCreateGainmap and
+     Configuration.semDisplayDeviceType to framework classes; reads are
+     unguarded (BitmapOptions.toString, Sem110.isMainScreen), so they
+     would crash with NoSuchFieldError on AOSP. AOSP has no semXxx
+     camelCase fields, so the general rule is safe.
 """
 import os, re, shutil, sys
 
@@ -88,6 +95,19 @@ def fix_sem_call(m):
         return f'{indent}const-wide/16 {mreg}, 0x0\n'
     return f'{indent}const/4 {mreg}, 0x0\n'
 
+SEM_FIELD_ACCESS = re.compile(
+    r'(?P<indent>[ ]*)(?P<op>[is](?:get|put)(?P<kind>-boolean|-byte|-char'
+    r'|-short|-object|-wide)?) (?P<reg>[vp]\d+)(?:, [vp]\d+)?, '
+    r'Landroid/[\w/$]+;->sem[A-Z]\w*:[\w/\[\];$]+')
+
+def fix_sem_field(m):
+    indent, op, reg = m.group('indent'), m.group('op'), m.group('reg')
+    if 'put' in op:
+        return f'{indent}nop'
+    if m.group('kind') == '-wide':
+        return f'{indent}const-wide/16 {reg}, 0x0'
+    return f'{indent}const/4 {reg}, 0x0'
+
 changed = 0
 for d in smali_dirs:
     for dp, _, fs in os.walk(os.path.join(root, d)):
@@ -103,6 +123,7 @@ for d in smali_dirs:
                            f"{m.group('indent')}const {m.group('reg')}, "
                            f"{sem_value(m.group('field'))}"), t)
             t = SEM_CALL.sub(fix_sem_call, t)
+            t = SEM_FIELD_ACCESS.sub(fix_sem_field, t)
             if t != orig:
                 open(p, 'w').write(t)
                 changed += 1

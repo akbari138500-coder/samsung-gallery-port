@@ -2,7 +2,6 @@ package com.mahdi.galleryport;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
-import android.content.UriMatcher;
 import android.database.Cursor;
 import android.database.MatrixCursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -95,13 +94,15 @@ public class SecMediaProvider extends ContentProvider {
         StringBuilder create = new StringBuilder("CREATE TABLE files (");
         for (String c : COLS) create.append(c).append(" TEXT,");
         for (String c : SEC_COLS) create.append(c).append(",");
-        // computed Samsung columns
-        create.append("__id INTEGER, __absID INTEGER, __year INTEGER,");
-        create.append("__dateTaken INTEGER, __dateModified INTEGER,");
+        // computed Samsung columns (each name exactly once: a duplicate
+        // column makes CREATE TABLE throw, which silently killed every
+        // raw_sql query in the 2026-12-30 build)
+        create.append("__id INTEGER DEFAULT 0, __absID INTEGER DEFAULT 0, __year INTEGER DEFAULT 0,");
+        create.append("__dateTaken INTEGER DEFAULT 0, __dateModified INTEGER DEFAULT 0,");
         create.append("__Title TEXT, __absPath TEXT, __volumeName TEXT,");
-        create.append("__bucketID INTEGER, __Type INTEGER, __deleteType INTEGER,");
-        create.append("__width INTEGER, __height INTEGER, __orientation INTEGER,");
-        create.append("__mediaType INTEGER, __storageType INTEGER,");
+        create.append("__bucketID INTEGER DEFAULT 0, __Type INTEGER DEFAULT 0, __deleteType INTEGER DEFAULT 0,");
+        create.append("__width INTEGER DEFAULT 0, __height INTEGER DEFAULT 0, __orientation INTEGER DEFAULT 0,");
+        create.append("__mediaType INTEGER DEFAULT 0, __storageType INTEGER DEFAULT 0,");
         create.append("__ishide INTEGER DEFAULT 0, __sefFileType INTEGER DEFAULT 0,");
         create.append("__isDrm INTEGER DEFAULT 0, __analyze_info TEXT,");
         create.append("__media_cache TEXT, __albumType INTEGER DEFAULT 0,");
@@ -119,9 +120,9 @@ public class SecMediaProvider extends ContentProvider {
         create.append("__motionPhotoViewMode INTEGER DEFAULT 0, __fileDuration INTEGER DEFAULT 0,");
         create.append("__latitude REAL, __longitude REAL, __Address TEXT, __countryCode TEXT,");
         create.append("__size INTEGER DEFAULT 0, __mimeType TEXT, __hash TEXT, __secMediaId INTEGER DEFAULT 0,");
-        create.append("__sefFileSubType INTEGER DEFAULT 0, __storageType INTEGER DEFAULT 0,");
+        create.append("__sefFileSubType INTEGER DEFAULT 0,");
         create.append("__volumeValid INTEGER DEFAULT 1, __originPath TEXT, __originTitle TEXT,");
-        create.append("__filterData TEXT, __dynamicViewInfo TEXT, __analyze_info TEXT)");
+        create.append("__filterData TEXT, __dynamicViewInfo TEXT)");
         db.execSQL(create.toString());
         // auxiliary empty tables referenced by Gallery SQL
         String[] aux = {
@@ -132,8 +133,8 @@ public class SecMediaProvider extends ContentProvider {
             "CREATE TABLE hide_album (bucket_id INTEGER, is_hide INTEGER)",
             "CREATE TABLE location (sec_media_id INTEGER, addr TEXT, latitude REAL, longitude REAL)",
             "CREATE TABLE analyze_info (sec_media_id INTEGER, info TEXT)",
-            "CREATE TABLE album (_id INTEGER PRIMARY KEY, __bucketID INTEGER, __absPath TEXT, __Title TEXT, folder_id INTEGER, folder_name TEXT, default_cover_path TEXT, cover_path TEXT, cover_rect TEXT, album_order INTEGER, album_count INTEGER, __ishide INTEGER, __sefFileType INTEGER, __isDrm INTEGER, __dateModified INTEGER, __volumeName TEXT, album_sync_status INTEGER DEFAULT 0, __coverSyncRecordId TEXT, __coverSyncData TEXT, __coverSyncDirty INTEGER, __restoreTimestamp INTEGER DEFAULT 0)",
-            "CREATE TABLE mxalbum (_id INTEGER PRIMARY KEY, __bucketID INTEGER, __absPath TEXT, __Title TEXT, folder_id INTEGER, __albumType INTEGER, __dateModified INTEGER, __volumeName TEXT, album_count INTEGER, __ishide INTEGER)",
+            "CREATE TABLE album (_id INTEGER PRIMARY KEY, __bucketID INTEGER, __absPath TEXT, __Title TEXT, folder_id INTEGER, folder_name TEXT, default_cover_path TEXT, cover_path TEXT, cover_rect TEXT, album_order INTEGER DEFAULT 0, album_count INTEGER DEFAULT 0, __ishide INTEGER DEFAULT 0, __sefFileType INTEGER DEFAULT 0, __isDrm INTEGER DEFAULT 0, __dateModified INTEGER DEFAULT 0, __albumLevel INTEGER DEFAULT 0, __albumType INTEGER DEFAULT 0, __volumeName TEXT, album_sync_status INTEGER DEFAULT 0, essential_album_order INTEGER DEFAULT 0, __albumShowInfo INTEGER DEFAULT 0, __albumDeleted INTEGER DEFAULT 0, __coverSyncRecordId TEXT, __coverSyncData TEXT, __coverSyncDirty INTEGER DEFAULT 0, __restoreTimestamp INTEGER DEFAULT 0)",
+            "CREATE TABLE mxalbum (_id INTEGER PRIMARY KEY, __bucketID INTEGER, __absPath TEXT, __Title TEXT, folder_id INTEGER, folder_name TEXT, default_cover_path TEXT, cover_path TEXT, cover_rect TEXT, album_order INTEGER DEFAULT 0, album_count INTEGER DEFAULT 0, __ishide INTEGER DEFAULT 0, __sefFileType INTEGER DEFAULT 0, __isDrm INTEGER DEFAULT 0, __dateModified INTEGER DEFAULT 0, __albumLevel INTEGER DEFAULT 0, __albumType INTEGER DEFAULT 0, __volumeName TEXT, album_sync_status INTEGER DEFAULT 0, essential_album_order INTEGER DEFAULT 0, __albumShowInfo INTEGER DEFAULT 0, __albumDeleted INTEGER DEFAULT 0, __coverSyncRecordId TEXT, __coverSyncData TEXT, __coverSyncDirty INTEGER DEFAULT 0, __restoreTimestamp INTEGER DEFAULT 0)",
             "CREATE TABLE people (sec_media_id INTEGER, people_id INTEGER, name TEXT)",
             "CREATE TABLE relationship (sec_media_id INTEGER, people_id INTEGER, relationship INTEGER)",
             "CREATE TABLE trash (_id INTEGER, __width INTEGER, __height INTEGER)",
@@ -200,6 +201,43 @@ public class SecMediaProvider extends ContentProvider {
                     args[p++] = idxType >= 0 ? c.getInt(idxType) : 0;       // __mediaType
                     try { db.execSQL(insert, args); } catch (Exception ignored) {}
                 }
+                // Fill Samsung __ columns from the MediaStore values we
+                // already mirrored. Without this they stay NULL and
+                // filters like "__deleteType != 2" drop every row
+                // (NULL != 2 is NULL, not true).
+                try {
+                    db.execSQL("UPDATE files SET __deleteType=0, __storageType=0,"
+                        + " __relativePath=relative_path,"
+                        + " __dateAdded=COALESCE(CAST(date_added AS INTEGER),0),"
+                        + " __size=COALESCE(CAST(_size AS INTEGER),0),"
+                        + " __mimeType=mime_type,"
+                        + " __latitude=CAST(latitude AS REAL),"
+                        + " __longitude=CAST(longitude AS REAL),"
+                        + " __isFavourite=COALESCE(CAST(is_favorite AS INTEGER),0),"
+                        + " __ownerPackage=owner_package_name,"
+                        + " __originPath=_data, __originTitle=_display_name,"
+                        + " __albumID=COALESCE(CAST(bucket_id AS INTEGER),0),"
+                        + " __albumName=bucket_display_name,"
+                        + " __fileDuration=COALESCE(CAST(duration AS INTEGER),0)");
+                } catch (Exception e) { Log.e(TAG, "fill __ cols failed", e); }
+                // Populate album tables grouped by MediaStore bucket so
+                // "from mxalbum as F where F.__albumType in (1,2)" returns
+                // one row per folder instead of an empty album list.
+                String albumCols = "(__bucketID, __absPath, __Title, folder_id,"
+                    + " folder_name, default_cover_path, cover_path, album_order,"
+                    + " album_count, __ishide, __dateModified, __albumLevel,"
+                    + " __albumType, __volumeName)";
+                String albumSelect = "SELECT CAST(bucket_id AS INTEGER),"
+                    + " '/storage/emulated/0/' || TRIM(COALESCE(relative_path,''),'/'),"
+                    + " bucket_display_name, NULL, NULL, MAX(_data), MAX(_data),"
+                    + " 0, COUNT(*), 0, MAX(COALESCE(CAST(date_modified AS INTEGER),0)),"
+                    + " 0, 1, 'external_primary'"
+                    + " FROM files WHERE bucket_id IS NOT NULL"
+                    + " GROUP BY bucket_id, bucket_display_name";
+                try { db.execSQL("INSERT INTO mxalbum " + albumCols + " " + albumSelect); }
+                catch (Exception e) { Log.e(TAG, "mxalbum populate failed", e); }
+                try { db.execSQL("INSERT INTO album " + albumCols + " " + albumSelect); }
+                catch (Exception e) { Log.e(TAG, "album populate failed", e); }
                 db.setTransactionSuccessful();
             } finally {
                 db.endTransaction();
@@ -241,13 +279,25 @@ public class SecMediaProvider extends ContentProvider {
         } catch (Exception e) {
             Log.e(TAG, "query failed " + uri + " sel=" + selection, e);
             // Return empty cursor with requested projection instead of crashing.
-            String[] cols = projection != null && projection.length > 0
-                    ? projection : new String[]{"_id"};
-            try { return new MatrixCursor(cols); }
-            catch (Exception ignored) { return new MatrixCursor(new String[]{"_id"}); }
+            return safeCursor(projection);
         }
-        return new MatrixCursor(projection != null && projection.length > 0
-                ? projection : new String[]{"_id"});
+        // Unknown path: empty cursor. Guarded + deduped, since
+        // MatrixCursor throws on duplicate projection names.
+        return safeCursor(projection);
+    }
+
+    private static Cursor safeCursor(String[] projection) {
+        if (projection == null || projection.length == 0) {
+            return new MatrixCursor(new String[]{"_id"});
+        }
+        try {
+            java.util.LinkedHashSet<String> seen = new java.util.LinkedHashSet<>();
+            for (String col : projection) if (col != null) seen.add(col);
+            if (seen.isEmpty()) return new MatrixCursor(new String[]{"_id"});
+            return new MatrixCursor(seen.toArray(new String[seen.size()]));
+        } catch (Exception ignored) {
+            return new MatrixCursor(new String[]{"_id"});
+        }
     }
 
 
